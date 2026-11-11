@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kuzscotech.github.io/kush-exe/sitemap.xml

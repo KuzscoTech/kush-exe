@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git Worktree Explained: Run Coding Agents in Parallel (and the Catch) | Kush_EXE</title>
+<meta name="description" content="git worktree explained: one repository, several folders, each with its own branch checked out at once. We follow the example in git&#39;s own manual (an urgent fix…">
+<meta name="color-scheme" content="dark light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://kuzscotech.github.io/kush-exe/git-worktree-explained/">
+<link rel="stylesheet" href="/kush-exe/assets/site.css">
+<link rel="icon" href="/kush-exe/assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Kush_EXE" href="https://kuzscotech.github.io/kush-exe/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kush_EXE">
+<meta property="og:title" content="Git Worktree Explained: Run Coding Agents in Parallel (and the Catch)">
+<meta property="og:description" content="git worktree explained: one repository, several folders, each with its own branch checked out at once. We follow the example in git&#39;s own manual (an urgent fix…">
+<meta property="og:url" content="https://kuzscotech.github.io/kush-exe/git-worktree-explained/">
+<meta property="og:image" content="https://i.ytimg.com/vi/m07OkAHbfaM/maxresdefault.jpg">
+<meta property="article:published_time" content="2026-11-03T15:00:28.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Git Worktree Explained: Run Coding Agents in Parallel (and the Catch)">
+<meta name="twitter:description" content="git worktree explained: one repository, several folders, each with its own branch checked out at once. We follow the example in git&#39;s own manual (an urgent fix…">
+<meta name="twitter:image" content="https://i.ytimg.com/vi/m07OkAHbfaM/maxresdefault.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Git Worktree Explained: Run Coding Agents in Parallel (and the Catch)","description":"git worktree explained: one repository, several folders, each with its own branch checked out at once. We follow the example in git's own manual (an urgent fix…","thumbnailUrl":["https://i.ytimg.com/vi/m07OkAHbfaM/maxresdefault.jpg"],"uploadDate":"2026-11-03T15:00:28.000Z","duration":"PT2M51S","embedUrl":"https://www.youtube-nocookie.com/embed/m07OkAHbfaM","contentUrl":"https://www.youtube.com/watch?v=m07OkAHbfaM","url":"https://kuzscotech.github.io/kush-exe/git-worktree-explained/","hasPart":[{"@type":"Clip","name":"An urgent fix mid-refactor","startOffset":0,"endOffset":11,"url":"https://www.youtube.com/watch?v=m07OkAHbfaM\u0026t=0s"},{"@type":"Clip","name":"What a git worktree is (git worktree add)","startOffset":11,"endOffset":27,"url":"https://www.youtube.com/watch?v=m07OkAHbfaM\u0026t=11s"},{"@type":"Clip","name":"Not a second clone: what's shared, what's not","startOffset":27,"endOffset":41,"url":"https://www.youtube.com/watch?v=m07OkAHbfaM\u0026t=27s"},{"@type":"Clip","name":"Fix, commit, remove, and the one-branch rule","startOffset":41,"endOffset":59,"url":"https://www.youtube.com/watch?v=m07OkAHbfaM\u0026t=41s"},{"@type":"Clip","name":"Coding agents in parallel (claude --worktree)","startOffset":59,"endOffset":93,"url":"https://www.youtube.com/watch?v=m07OkAHbfaM\u0026t=59s"},{"@type":"Clip","name":"The catch: a fresh checkout (.env, dependencies)","startOffset":93,"endOffset":115,"url":"https://www.youtube.com/watch?v=m07OkAHbfaM\u0026t=93s"},{"@type":"Clip","name":"Worktrees and disk space","startOffset":115,"endOffset":127,"url":"https://www.youtube.com/watch?v=m07OkAHbfaM\u0026t=115s"},{"@type":"Clip","name":"What worktrees don't isolate (ports, Docker, submodules)","startOffset":127,"endOffset":142,"url":"https://www.youtube.com/watch?v=m07OkAHbfaM\u0026t=127s"},{"@type":"Clip","name":"More agents, still one review at a time","startOffset":142,"endOffset":152,"url":"https://www.youtube.com/watch?v=m07OkAHbfaM\u0026t=142s"},{"@type":"Clip","name":"Cleanup checklist and recap","startOffset":152,"endOffset":171,"url":"https://www.youtube.com/watch?v=m07OkAHbfaM\u0026t=152s"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kush_EXE","item":"https://kuzscotech.github.io/kush-exe/"},{"@type":"ListItem","position":2,"name":"Developer tools explained","item":"https://kuzscotech.github.io/kush-exe/dev-tools/"},{"@type":"ListItem","position":3,"name":"Git Worktree Explained: Run Coding Agents in Parallel (and the Catch)","item":"https://kuzscotech.github.io/kush-exe/git-worktree-explained/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="wordmark" href="/kush-exe/"><span class="prompt" aria-hidden="true">&gt;_</span> Kush_EXE</a>
+<nav class="site-nav" aria-label="Sections">
+<ul>
+<li><a href="/kush-exe/dev-tools/">Developer tools explained</a></li>
+<li><a href="/kush-exe/ai-detection/">AI detection explained</a></li>
+<li><a href="/kush-exe/ai/">AI news explained</a></li>
+<li><a href="https://www.youtube.com/@kushdotexe" rel="noopener">YouTube</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb">
+<ol>
+<li><a href="/kush-exe/">Home</a></li>
+<li><a href="/kush-exe/dev-tools/">Developer tools explained</a></li>
+</ol>
+</nav>
+<h1>Git Worktree Explained: Run Coding Agents in Parallel (and the Catch)</h1>
+<p class="meta"><time datetime="2026-11-03">3 Nov 2026</time> · Runs 2:51</p>
+<div class="prose lede">
+<p>git worktree explained: one repository, several folders, each with its own branch checked out at once. We follow the example in git&#39;s own manual (an urgent fix in the middle of a messy refactor, without git stash), show why a worktree is not a second clone, and cover the rule you&#39;ll hit first: a branch checked out in one folder is refused in another unless you force it.</p>
+<p>Then the same folders go to coding agents: claude --worktree in Claude Code, two sessions working in parallel, and subagents with isolation: worktree. We also cover the catches the docs admit. A worktree is a fresh checkout with no dependencies and no .env, the disk space adds up, ports, databases and Docker are still shared, submodule support is incomplete, and you can still only review one big change at a time.</p>
+</div>
+<div class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/m07OkAHbfaM" title="Video: Git Worktree Explained: Run Coding Agents in Parallel (and the Catch)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+<p class="cta"><a class="button" href="https://www.youtube.com/watch?v=m07OkAHbfaM" rel="noopener">Watch on YouTube</a> <a class="button button-quiet" href="https://www.youtube.com/@kushdotexe?sub_confirmation=1" rel="noopener">Subscribe</a></p>
+<section id="cheat-sheet" class="sheet">
+<h2>Cheat sheet</h2>
+<div class="prose">
+<h3>What a git worktree is</h3>
+<p>A git worktree is an extra folder attached to the same repository, so you can check out more than one branch at once. Use it when an urgent fix turns up mid-refactor, or when several coding agents each need their own folder.</p>
+<p>It is not a second clone: worktrees share history, branches and config; each keeps its own <code>HEAD</code> and index.</p>
+<h3>Everyday commands</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0">
+<table>
+<thead>
+<tr><th>Command</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><code>git worktree add -b &lt;new-branch&gt; &lt;path&gt; &lt;start&gt;</code></td><td>New folder on a new branch from <code>&lt;start&gt;</code></td></tr>
+<tr><td><code>git worktree add &lt;path&gt; &lt;branch&gt;</code></td><td>New folder on an existing branch</td></tr>
+<tr><td><code>git worktree list</code></td><td>Lists each worktree&#39;s path, commit and branch</td></tr>
+<tr><td><code>git worktree remove &lt;path&gt;</code></td><td>Removes a clean worktree folder (never the main one)</td></tr>
+<tr><td><code>git worktree remove --force &lt;path&gt;</code></td><td>Removes it despite untracked or modified files</td></tr>
+<tr><td><code>git worktree prune</code></td><td>Clears records of worktree folders deleted by hand</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Example: urgent fix mid-refactor</h3>
+<pre tabindex="0"><code># in your project folder; main = your base branch
+git worktree add -b emergency-fix ../temp main
+pushd ../temp
+# fix the bug
+git commit -a -m &quot;emergency fix&quot;
+popd
+git worktree remove ../temp
+git branch</code></pre>
+<p>Adapted from git&#39;s manual, which uses <code>master</code>. In the video&#39;s demo run, unfinished changes in the main folder stayed untouched, and the <code>emergency-fix</code> branch and commit survived the remove.</p>
+<h3>Gotchas</h3>
+<ul>
+<li><strong>One branch, one folder.</strong> <code>git worktree add</code> refuses a branch already checked out in another worktree, unless you pass <code>--force</code>.</li>
+<li><strong>A worktree is a fresh checkout.</strong> Dependencies and gitignored files such as <code>.env</code> are missing. <a href="https://cursor.com/docs/configuration/worktrees" rel="noopener">Cursor&#39;s docs</a> advise against symlinking dependencies and suggest a fast package manager such as pnpm.</li>
+<li><strong>Disk adds up.</strong> OpenAI&#39;s <a href="https://learn.chatgpt.com/docs/environments/git-worktrees" rel="noopener">Codex docs</a> warn worktrees can take up a lot of disk space. One <a href="https://forum.cursor.com/t/windows-request-to-disable-automatic-worktree-creation-critical-disk-space-issue/146189" rel="noopener">Cursor user</a> with a ~2 GB codebase reported about 140 GB from 20+ automatic worktrees in a week (not a benchmark).</li>
+<li><strong>Only files are isolated.</strong> Upsun&#39;s <a href="https://developer.upsun.com/posts/ai/git-worktrees-for-parallel-ai-coding-agents" rel="noopener">vendor blog</a> notes worktrees share dev-server ports, the local database and Docker, so parallel agents can collide.</li>
+</ul>
+<h3>With Claude Code</h3>
+<p><code>claude --worktree &lt;name&gt;</code> (or <code>-w</code>) creates <code>.claude/worktrees/&lt;name&gt;/</code> on a new branch <code>worktree-&lt;name&gt;</code>. A <code>.worktreeinclude</code> file, in gitignore syntax, copies the gitignored files you list into each worktree Claude Code creates.</p>
+<h3>Limits</h3>
+<ul>
+<li><strong>Repositories with submodules.</strong> Git&#39;s manual still calls multiple checkouts experimental and submodule support incomplete, and recommends against multiple checkouts of a superproject.</li>
+<li><strong>It won&#39;t speed up review.</strong> <a href="https://simonwillison.net/2025/Oct/5/parallel-coding-agents/" rel="noopener">Simon Willison</a> runs agents in parallel, yet says he can only focus on reviewing and landing one significant change at a time.</li>
+</ul>
+<p>Sources: <a href="https://git-scm.com/docs/git-worktree" rel="noopener">git manual</a>, <a href="https://code.claude.com/docs/en/worktrees" rel="noopener">Claude Code docs</a>.</p>
+</div>
+<p class="note"><a href="/kush-exe/cheatsheets/git-worktree-explained.md">This cheat sheet as plain Markdown</a></p>
+</section>
+<section id="chapters">
+<h2>In this video</h2>
+<ol class="toc">
+<li><a href="#chapter-1">An urgent fix mid-refactor</a></li>
+<li><a href="#chapter-2">What a git worktree is (git worktree add)</a></li>
+<li><a href="#chapter-3">Not a second clone: what&#39;s shared, what&#39;s not</a></li>
+<li><a href="#chapter-4">Fix, commit, remove, and the one-branch rule</a></li>
+<li><a href="#chapter-5">Coding agents in parallel (claude --worktree)</a></li>
+<li><a href="#chapter-6">The catch: a fresh checkout (.env, dependencies)</a></li>
+<li><a href="#chapter-7">Worktrees and disk space</a></li>
+<li><a href="#chapter-8">What worktrees don&#39;t isolate (ports, Docker, submodules)</a></li>
+<li><a href="#chapter-9">More agents, still one review at a time</a></li>
+<li><a href="#chapter-10">Cleanup checklist and recap</a></li>
+</ol>
+<section class="chapter" id="chapter-1">
+<h3>An urgent fix mid-refactor <a class="stamp" href="https://www.youtube.com/watch?v=m07OkAHbfaM&amp;t=0s" rel="noopener" aria-label="Watch from 0:00 on YouTube">0:00</a></h3>
+<div class="prose">
+<p>Mid-refactor, your code is torn apart, and a fix can&#39;t wait. Stashing that mess feels risky. Git&#39;s own manual describes this moment, and its answer isn&#39;t stash.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-2">
+<h3>What a git worktree is (git worktree add) <a class="stamp" href="https://www.youtube.com/watch?v=m07OkAHbfaM&amp;t=11s" rel="noopener" aria-label="Watch from 0:11 on YouTube">0:11</a></h3>
+<div class="prose">
+<p>It&#39;s called a git worktree: one repository, several folders, each with its own branch checked out at once. You run git worktree add, dash b, emergency-fix, dot-dot-slash temp, master, and a new folder called temp appears next to your project.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-3">
+<h3>Not a second clone: what&#39;s shared, what&#39;s not <a class="stamp" href="https://www.youtube.com/watch?v=m07OkAHbfaM&amp;t=27s" rel="noopener" aria-label="Watch from 0:27 on YouTube">0:27</a></h3>
+<div class="prose">
+<p>It&#39;s not a second clone. Its .git is just a small file pointing back to your main repository. Every worktree shares the history and branches. Each keeps its own HEAD and index: which branch it&#39;s on, and what&#39;s staged.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-4">
+<h3>Fix, commit, remove, and the one-branch rule <a class="stamp" href="https://www.youtube.com/watch?v=m07OkAHbfaM&amp;t=41s" rel="noopener" aria-label="Watch from 0:41 on YouTube">0:41</a></h3>
+<div class="prose">
+<p>You fix the bug there, commit, and remove the folder. Your half-finished refactor never moved. And when we ran it, the fix survived too: removing the folder kept the branch and its commit. There&#39;s one rule you&#39;ll hit first: a branch checked out in one folder gets refused in a second, unless you force it.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-5">
+<h3>Coding agents in parallel (claude --worktree) <a class="stamp" href="https://www.youtube.com/watch?v=m07OkAHbfaM&amp;t=59s" rel="noopener" aria-label="Watch from 0:59 on YouTube">0:59</a></h3>
+<div class="prose">
+<p>Now hand those extra folders to coding agents. Boris Cherny, who created Claude Code, announced built-in support: &quot;Each agent gets its own worktree and can work independently.&quot; Type claude, dash dash worktree, feature-auth. Claude Code makes a folder in your repo on a new branch, worktree-feature-auth. Run it again in a second terminal with another name, and one session builds a feature while the other fixes a bug. Subagents can do it too. Add isolation: worktree to a custom subagent&#39;s frontmatter, and it gets its own temporary worktree.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-6">
+<h3>The catch: a fresh checkout (.env, dependencies) <a class="stamp" href="https://www.youtube.com/watch?v=m07OkAHbfaM&amp;t=93s" rel="noopener" aria-label="Watch from 1:33 on YouTube">1:33</a></h3>
+<div class="prose">
+<p>Here&#39;s the catch, in Anthropic&#39;s words: &quot;A worktree is a fresh checkout.&quot; Your dependencies aren&#39;t there, and neither is your .env. In Claude Code, a .worktreeinclude file copies the gitignored files you list, like .env, into each new worktree. For installs, Cursor&#39;s docs say don&#39;t symlink dependencies; use a fast package manager like pnpm.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-7">
+<h3>Worktrees and disk space <a class="stamp" href="https://www.youtube.com/watch?v=m07OkAHbfaM&amp;t=115s" rel="noopener" aria-label="Watch from 1:55 on YouTube">1:55</a></h3>
+<div class="prose">
+<p>That costs disk. Codex&#39;s docs warn worktrees can take a lot of space, and one Cursor user found about 140 gigabytes in twenty-plus automatic worktrees piled up over a week.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-8">
+<h3>What worktrees don&#39;t isolate (ports, Docker, submodules) <a class="stamp" href="https://www.youtube.com/watch?v=m07OkAHbfaM&amp;t=127s" rel="noopener" aria-label="Watch from 2:07 on YouTube">2:07</a></h3>
+<div class="prose">
+<p>And worktrees isolate files, not your machine. Two agents can still collide on the same port, local database or Docker. Using submodules? Git&#39;s own manual calls that support incomplete, and recommends against multiple checkouts of a superproject.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-9">
+<h3>More agents, still one review at a time <a class="stamp" href="https://www.youtube.com/watch?v=m07OkAHbfaM&amp;t=142s" rel="noopener" aria-label="Watch from 2:22 on YouTube">2:22</a></h3>
+<div class="prose">
+<p>More agents don&#39;t mean more you can review. Simon Willison runs several at once and still says, &quot;I can only focus on reviewing and landing one significant change at a time.&quot;</p>
+</div>
+</section>
+<section class="chapter" id="chapter-10">
+<h3>Cleanup checklist and recap <a class="stamp" href="https://www.youtube.com/watch?v=m07OkAHbfaM&amp;t=152s" rel="noopener" aria-label="Watch from 2:32 on YouTube">2:32</a></h3>
+<div class="prose">
+<p>So give each task its own worktree, check git worktree list, and remove what&#39;s done. Git only removes clean ones unless you force it. One branch per folder, one folder per agent. Worktrees isolate your files, not your disk space or your review time.</p>
+</div>
+</section>
+</section>
+<section id="facts">
+<h2>What the sources say</h2>
+<ul class="facts">
+<li>Git&#39;s manual says a repository can support multiple working trees, so more than one branch can be checked out at a time. Each extra one is called a linked worktree, as opposed to the main worktree made by git init or git clone. <span class="cite"><a href="https://git-scm.com/docs/git-worktree" rel="noopener">Git project</a></span></li>
+<li>A linked worktree is not a second clone. According to Git&#39;s manual it shares everything with the repository except per-worktree files such as HEAD and the index, and refs are shared across all worktrees except refs/bisect, refs/worktree and refs/rewritten. <span class="cite"><a href="https://git-scm.com/docs/git-worktree" rel="noopener">Git project</a></span></li>
+<li>The command git worktree add refuses to create a worktree for a branch that is already checked out in another worktree unless --force is passed. OpenAI&#39;s Codex documentation states the same rule: Git only allows a branch to be checked out in one place at a time. <span class="cite"><a href="https://git-scm.com/docs/git-worktree" rel="noopener">Git project</a>, <a href="https://learn.chatgpt.com/docs/environments/git-worktrees" rel="noopener">OpenAI</a></span></li>
+<li>Git&#39;s manual gives an example for an urgent fix in the middle of a refactor: instead of git stash, a temporary linked worktree is created with git worktree add -b emergency-fix ../temp master, the fix is committed there, and git worktree remove ../temp removes it before the refactor resumes. <span class="cite"><a href="https://git-scm.com/docs/git-worktree" rel="noopener">Git project</a></span></li>
+<li>Anthropic&#39;s Claude Code documentation says claude --worktree (or -w) followed by a name creates an isolated worktree, by default under .claude/worktrees/ in a folder with that name, on a new branch called worktree- plus the name. Running it again with another name in another terminal starts a second isolated session. <span class="cite"><a href="https://code.claude.com/docs/en/worktrees" rel="noopener">Anthropic</a></span></li>
+<li>Anthropic&#39;s Claude Code documentation describes a worktree as a fresh checkout: dependencies have to be installed again in it, and gitignored files such as .env are not there. A .worktreeinclude file, written in .gitignore syntax, copies matching gitignored files into each new worktree. <span class="cite"><a href="https://code.claude.com/docs/en/worktrees" rel="noopener">Anthropic</a></span></li>
+<li>OpenAI&#39;s Codex documentation warns that worktrees can take up a lot of disk space, as each has its own repository files, dependencies and build caches. One Cursor user on Windows reported on its forum on December 13, 2025 that 20 or more automatic worktrees grew to about 140 GB in a week, for a codebase of about 2 GB. <span class="cite"><a href="https://learn.chatgpt.com/docs/environments/git-worktrees" rel="noopener">OpenAI</a>, <a href="https://forum.cursor.com/t/windows-request-to-disable-automatic-worktree-creation-critical-disk-space-issue/146189" rel="noopener">Cursor Community Forum</a></span></li>
+<li>Anthropic&#39;s Claude Code documentation says worktrees isolate file edits. A vendor blog post from Upsun adds that agents in separate worktrees still share the local database, the Docker daemon and cache directories, and that dev servers default to the same ports, so two agents can still collide. <span class="cite"><a href="https://code.claude.com/docs/en/worktrees" rel="noopener">Anthropic</a>, <a href="https://developer.upsun.com/posts/ai/git-worktrees-for-parallel-ai-coding-agents" rel="noopener">Upsun</a></span></li>
+<li>Git&#39;s manual states that support for submodules in multiple checkouts is incomplete, and it recommends against making multiple checkouts of a superproject. <span class="cite"><a href="https://git-scm.com/docs/git-worktree" rel="noopener">Git project</a></span></li>
+<li>Simon Willison, who runs several coding agents in parallel, wrote on October 5, 2025 that he can only focus on reviewing and landing one significant change at a time. <span class="cite"><a href="https://simonwillison.net/2025/Oct/5/parallel-coding-agents/" rel="noopener">Simon Willison&#39;s Weblog</a></span></li>
+</ul>
+</section>
+<section id="sources">
+<h2>Sources</h2>
+<ol class="sources">
+<li><a href="https://git-scm.com/docs/git-worktree" rel="noopener">git-worktree - Manage multiple working trees</a> <span class="cite">Git project</span></li>
+<li><a href="https://github.blog/open-source/git/git-2-5-including-multiple-worktrees-and-triangular-workflows/" rel="noopener">Git 2.5, including multiple worktrees and triangular workflows</a> <span class="cite">GitHub Blog</span></li>
+<li><a href="https://code.claude.com/docs/en/worktrees" rel="noopener">Run parallel sessions with worktrees</a> <span class="cite">Anthropic</span></li>
+<li><a href="https://code.claude.com/docs/en/common-workflows.md" rel="noopener">Common workflows</a> <span class="cite">Anthropic</span></li>
+<li><a href="https://x.com/bcherny/status/2025007393290272904" rel="noopener">Introducing: built-in git worktree support for Claude Code</a> <span class="cite">Boris Cherny on X</span></li>
+<li><a href="https://cursor.com/docs/configuration/worktrees" rel="noopener">Worktrees</a> <span class="cite">Cursor</span></li>
+<li><a href="https://pnpm.io/motivation" rel="noopener">Motivation</a> <span class="cite">pnpm</span></li>
+<li><a href="https://learn.chatgpt.com/docs/environments/git-worktrees" rel="noopener">Worktrees</a> <span class="cite">OpenAI</span></li>
+<li><a href="https://forum.cursor.com/t/windows-request-to-disable-automatic-worktree-creation-critical-disk-space-issue/146189" rel="noopener">Windows: Request to disable automatic worktree creation - critical disk space issue</a> <span class="cite">Cursor Community Forum</span></li>
+<li><a href="https://developer.upsun.com/posts/ai/git-worktrees-for-parallel-ai-coding-agents" rel="noopener">Git worktrees for parallel AI coding agents</a> <span class="cite">Upsun</span></li>
+<li><a href="https://simonwillison.net/2025/Oct/5/parallel-coding-agents/" rel="noopener">Embracing the parallel coding agent lifestyle</a> <span class="cite">Simon Willison&#39;s Weblog</span></li>
+</ol>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p class="disclosure">This page is built from the video&#39;s script and published sources. The video uses an AI voice and AI illustrations; every fact listed here names its source.</p>
+<ul class="foot-links">
+<li><a href="https://www.youtube.com/@kushdotexe" rel="noopener">Kush_EXE on YouTube</a></li>
+<li><a href="/kush-exe/feed.xml">RSS feed</a></li>
+<li><a href="/kush-exe/">All videos</a></li>
+</ul>
+</div>
+</footer>
+</body>
+</html>
