@@ -152,8 +152,8 @@ tbody tr:last-child td { border-bottom: 0; }
 .facts, .sources { max-width: 68ch; padding-left: 1.4rem; margin: 0; }
 .facts li, .sources li { margin-bottom: 0.6rem; }
 .cite { color: var(--muted); font-size: 0.92rem; }
-.intros ul { max-width: 68ch; padding-left: 1.4rem; margin: 0; }
-.intros li { margin-bottom: 0.4rem; }
+.intros ul, .sheet-list ul { max-width: 68ch; padding-left: 1.4rem; margin: 0; }
+.intros li, .sheet-list li { margin-bottom: 0.4rem; }
 
 .site-footer { border-top: 1px solid var(--line); padding-block: 2rem 3rem; color: var(--muted); font-size: 0.92rem; }
 .disclosure { max-width: 68ch; }
