@@ -9,6 +9,7 @@ Developer tools and AI, explained in plain English.
 
 ### Developer tools explained
 
+- [Git Bisect Explained: Find the Bad Commit in About 10 Checks](https://kuzscotech.github.io/kush-exe/git-bisect-explained/) — Git bisect explained: mark one bad commit and an older good one, and Git's binary search finds which of the last thousand commits broke your code in about ten…
 - [Git Worktree Explained: Run Coding Agents in Parallel (and the Catch)](https://kuzscotech.github.io/kush-exe/git-worktree-explained/) — git worktree explained: one repository, several folders, each with its own branch checked out at once. We follow the example in git's own manual (an urgent fix…
 
 ### AI detection explained
@@ -28,6 +29,7 @@ Developer tools and AI, explained in plain English.
 
 ## Cheat sheets
 
+- [Git Bisect Explained: Find the Bad Commit in About 10 Checks](cheatsheets/git-bisect-explained.md)
 - [How AI Detectors Work: Why One Essay Can Score 100% and 0%](cheatsheets/how-ai-detectors-work.md)
 - [Turnitin AI Detection: What a \*% Score Really Means](cheatsheets/turnitin-ai-detection.md)
 - [Git Worktree Explained: Run Coding Agents in Parallel (and the Catch)](cheatsheets/git-worktree-explained.md)
