@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devcontainers Explained: One File for Your Team, and the AI Catch | Kush_EXE</title>
+<meta name="description" content="Devcontainers explained: one devcontainer.json file sets up the same dev environment for your whole team, and here is the catch when you let an AI agent run…">
+<meta name="color-scheme" content="dark light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://kuzscotech.github.io/kush-exe/devcontainers-explained/">
+<link rel="stylesheet" href="/kush-exe/assets/site.css">
+<link rel="icon" href="/kush-exe/assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Kush_EXE" href="https://kuzscotech.github.io/kush-exe/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kush_EXE">
+<meta property="og:title" content="Devcontainers Explained: One File for Your Team, and the AI Catch">
+<meta property="og:description" content="Devcontainers explained: one devcontainer.json file sets up the same dev environment for your whole team, and here is the catch when you let an AI agent run…">
+<meta property="og:url" content="https://kuzscotech.github.io/kush-exe/devcontainers-explained/">
+<meta property="og:image" content="https://i.ytimg.com/vi/T4D5Hy0F2SU/maxresdefault.jpg">
+<meta property="article:published_time" content="2026-11-17T15:00:02.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Devcontainers Explained: One File for Your Team, and the AI Catch">
+<meta name="twitter:description" content="Devcontainers explained: one devcontainer.json file sets up the same dev environment for your whole team, and here is the catch when you let an AI agent run…">
+<meta name="twitter:image" content="https://i.ytimg.com/vi/T4D5Hy0F2SU/maxresdefault.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Devcontainers Explained: One File for Your Team, and the AI Catch","description":"Devcontainers explained: one devcontainer.json file sets up the same dev environment for your whole team, and here is the catch when you let an AI agent run…","thumbnailUrl":["https://i.ytimg.com/vi/T4D5Hy0F2SU/maxresdefault.jpg"],"uploadDate":"2026-11-17T15:00:02.000Z","duration":"PT2M51S","embedUrl":"https://www.youtube-nocookie.com/embed/T4D5Hy0F2SU","contentUrl":"https://www.youtube.com/watch?v=T4D5Hy0F2SU","url":"https://kuzscotech.github.io/kush-exe/devcontainers-explained/","hasPart":[{"@type":"Clip","name":"Day one and the project won't run","startOffset":0,"endOffset":10,"url":"https://www.youtube.com/watch?v=T4D5Hy0F2SU\u0026t=0s"},{"@type":"Clip","name":"What a dev container is","startOffset":10,"endOffset":24,"url":"https://www.youtube.com/watch?v=T4D5Hy0F2SU\u0026t=10s"},{"@type":"Clip","name":"Walking through devcontainer.json","startOffset":24,"endOffset":50,"url":"https://www.youtube.com/watch?v=T4D5Hy0F2SU\u0026t=24s"},{"@type":"Clip","name":"Reopen in Container","startOffset":50,"endOffset":67,"url":"https://www.youtube.com/watch?v=T4D5Hy0F2SU\u0026t=50s"},{"@type":"Clip","name":"Week two: an AI agent without the prompts","startOffset":67,"endOffset":83,"url":"https://www.youtube.com/watch?v=T4D5Hy0F2SU\u0026t=67s"},{"@type":"Clip","name":"The glass box has doors","startOffset":83,"endOffset":127,"url":"https://www.youtube.com/watch?v=T4D5Hy0F2SU\u0026t=83s"},{"@type":"Clip","name":"Risky repos and where it hurts","startOffset":127,"endOffset":145,"url":"https://www.youtube.com/watch?v=T4D5Hy0F2SU\u0026t=127s"},{"@type":"Clip","name":"Docker licensing and the safety checklist","startOffset":145,"endOffset":171,"url":"https://www.youtube.com/watch?v=T4D5Hy0F2SU\u0026t=145s"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kush_EXE","item":"https://kuzscotech.github.io/kush-exe/"},{"@type":"ListItem","position":2,"name":"Developer tools explained","item":"https://kuzscotech.github.io/kush-exe/dev-tools/"},{"@type":"ListItem","position":3,"name":"Devcontainers Explained: One File for Your Team, and the AI Catch","item":"https://kuzscotech.github.io/kush-exe/devcontainers-explained/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="wordmark" href="/kush-exe/"><span class="prompt" aria-hidden="true">&gt;_</span> Kush_EXE</a>
+<nav class="site-nav" aria-label="Sections">
+<ul>
+<li><a href="/kush-exe/dev-tools/">Developer tools explained</a></li>
+<li><a href="/kush-exe/ai-detection/">AI detection explained</a></li>
+<li><a href="/kush-exe/ai/">AI news explained</a></li>
+<li><a href="https://www.youtube.com/@kushdotexe" rel="noopener">YouTube</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb">
+<ol>
+<li><a href="/kush-exe/">Home</a></li>
+<li><a href="/kush-exe/dev-tools/">Developer tools explained</a></li>
+</ol>
+</nav>
+<h1>Devcontainers Explained: One File for Your Team, and the AI Catch</h1>
+<p class="meta"><time datetime="2026-11-17">17 Nov 2026</time> · Runs 2:51</p>
+<div class="prose lede">
+<p>Devcontainers explained: one devcontainer.json file sets up the same dev environment for your whole team, and here is the catch when you let an AI agent run inside it.</p>
+<p>We walk through the file key by key (the base image or Dockerfile, features, VS Code extensions, forwardPorts, postCreateCommand), open a repo with Reopen in Container, then look at running an AI agent in one. Anthropic&#39;s docs say the agent&#39;s commands run inside the container, but the mounted project folder is your real repo, VS Code shares your Git credentials and SSH agent by default, and Anthropic&#39;s own warning says that with permission prompts skipped, a dev container does not stop a malicious project from taking what is inside it. We finish with where it hurts (slow mounts on Mac and Windows, Docker Desktop licensing) and a short checklist.</p>
+</div>
+<div class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/T4D5Hy0F2SU" title="Video: Devcontainers Explained: One File for Your Team, and the AI Catch" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+<p class="cta"><a class="button" href="https://www.youtube.com/watch?v=T4D5Hy0F2SU" rel="noopener">Watch on YouTube</a> <a class="button button-quiet" href="https://www.youtube.com/@kushdotexe?sub_confirmation=1" rel="noopener">Subscribe</a></p>
+<section id="cheat-sheet" class="sheet">
+<h2>Cheat sheet</h2>
+<div class="prose">
+<h3>Where the file lives</h3>
+<p>In order of precedence:</p>
+<ul>
+<li><code>.devcontainer/devcontainer.json</code></li>
+<li><code>.devcontainer.json</code> at the repo root</li>
+<li><code>.devcontainer/FOLDER/devcontainer.json</code> (FOLDER is one level deep)</li>
+</ul>
+<h3>Pick a base (one of three)</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0">
+<table>
+<thead>
+<tr><th>Base</th><th>Keys</th></tr>
+</thead>
+<tbody>
+<tr><td>Prebuilt image</td><td><code>image</code></td></tr>
+<tr><td>Your own Dockerfile</td><td><code>build.dockerfile</code></td></tr>
+<tr><td>Docker Compose</td><td><code>dockerComposeFile</code> plus <code>service</code></td></tr>
+</tbody>
+</table>
+</div>
+<h3>The main keys</h3>
+<ul>
+<li><code>features</code>: shareable install units pulled from an OCI registry such as ghcr.io. Their <code>install.sh</code> runs as root while the image is built, so trust what you add.</li>
+<li><code>customizations.vscode.extensions</code>: the VS Code extensions everyone gets (VS Code-specific).</li>
+<li><code>forwardPorts</code>: ports that are always forwarded, for example <code>[3000, &quot;db:5432&quot;]</code>.</li>
+<li><code>postCreateCommand</code>: runs once, when the container is first created.</li>
+<li><code>remoteUser</code>: defaults to whatever user the container runs as, often root.</li>
+</ul>
+<h3>Lifecycle hooks</h3>
+<ul>
+<li><code>initializeCommand</code>: runs on the host machine, not in the container.</li>
+<li><code>onCreateCommand</code>, <code>updateContentCommand</code>, <code>postCreateCommand</code>: run in sequence, once, when the container is first created.</li>
+<li><code>postStartCommand</code>: every time the container starts.</li>
+<li><code>postAttachCommand</code>: every time a tool attaches.</li>
+</ul>
+<h3>Add Claude Code with one Feature line</h3>
+<p>Under <code>features</code>:</p>
+<pre tabindex="0"><code>ghcr.io/anthropics/devcontainer-features/claude-code:1.0</code></pre>
+<p>The <code>:1.0</code> tag pins the install script, not the Claude Code version.</p>
+<h3>Open it in VS Code</h3>
+<ul>
+<li>With Docker installed, open the repo and run <code>Dev Containers: Reopen in Container</code>.</li>
+<li>The first build takes a while; any edit to <code>devcontainer.json</code> or the Dockerfile means a rebuild.</li>
+</ul>
+<h3>The doors to check before an agent runs free</h3>
+<ul>
+<li>The workspace is a bind mount of your real repo: the agent can still change or delete any file in it.</li>
+<li>By default VS Code reuses your Git credentials and forwards your SSH agent if one is running.</li>
+<li>Anthropic&#39;s reference firewall is optional. Its default policy is DROP for INPUT, FORWARD and OUTPUT (<code>iptables -P INPUT DROP</code> and its siblings), but still allows GitHub, npm and outbound SSH on port 22.</li>
+<li>With <code>--dangerously-skip-permissions</code>, a dev container does not stop a malicious project from exfiltrating anything inside it, including the credentials in <code>~/.claude</code>.</li>
+<li><code>--dangerously-skip-permissions</code> refuses to run as root, so use a non-root <code>remoteUser</code>.</li>
+<li>A VM, with its own kernel, is stronger isolation than a dev container.</li>
+</ul>
+<h3>Safety checklist</h3>
+<ul>
+<li>No <code>~/.ssh</code> and no cloud credentials mounted.</li>
+<li>Short-lived, repo-scoped tokens.</li>
+<li>Trusted repos only.</li>
+</ul>
+<h3>Where it hurts</h3>
+<ul>
+<li>On Mac and Windows, bind mounts are slower (for example during <code>yarn install</code>): use a named volume.</li>
+<li>Windows container images are not supported.</li>
+<li>On Alpine, some extensions may fail because of glibc dependencies.</li>
+<li>Docker Desktop needs a paid plan at companies with 250 or more employees or $10 million or more in annual revenue.</li>
+</ul>
+</div>
+<p class="note"><a href="/kush-exe/cheatsheets/devcontainers-explained.md">This cheat sheet as plain Markdown</a></p>
+</section>
+<section id="chapters">
+<h2>In this video</h2>
+<ol class="toc">
+<li><a href="#chapter-1">Day one and the project won&#39;t run</a></li>
+<li><a href="#chapter-2">What a dev container is</a></li>
+<li><a href="#chapter-3">Walking through devcontainer.json</a></li>
+<li><a href="#chapter-4">Reopen in Container</a></li>
+<li><a href="#chapter-5">Week two: an AI agent without the prompts</a></li>
+<li><a href="#chapter-6">The glass box has doors</a></li>
+<li><a href="#chapter-7">Risky repos and where it hurts</a></li>
+<li><a href="#chapter-8">Docker licensing and the safety checklist</a></li>
+</ol>
+<section class="chapter" id="chapter-1">
+<h3>Day one and the project won&#39;t run <a class="stamp" href="https://www.youtube.com/watch?v=T4D5Hy0F2SU&amp;t=0s" rel="noopener" aria-label="Watch from 0:00 on YouTube">0:00</a></h3>
+<div class="prose">
+<p>Day one at a new job, and the project won&#39;t even run. The README wants Node, Python, a database, exact versions. By lunch, you&#39;re still installing.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-2">
+<h3>What a dev container is <a class="stamp" href="https://www.youtube.com/watch?v=T4D5Hy0F2SU&amp;t=10s" rel="noopener" aria-label="Watch from 0:10 on YouTube">0:10</a></h3>
+<div class="prose">
+<p>A dev container fixes that. The setup is described in one file, checked into the repo: devcontainer.json. It&#39;s an open spec, not a VS Code trick. Codespaces, JetBrains and DevPod read the same file.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-3">
+<h3>Walking through devcontainer.json <a class="stamp" href="https://www.youtube.com/watch?v=T4D5Hy0F2SU&amp;t=24s" rel="noopener" aria-label="Watch from 0:24 on YouTube">0:24</a></h3>
+<div class="prose">
+<p>Walk the file. First, the base: a ready-made image, your own Dockerfile, or Docker Compose. Next, features: shareable install units pulled from a registry. Even Claude Code goes in as one line. Under customizations, the VS Code extensions everyone gets. And forwardPorts makes the app inside show up on your localhost. Last, postCreateCommand runs once, when the container is first created.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-4">
+<h3>Reopen in Container <a class="stamp" href="https://www.youtube.com/watch?v=T4D5Hy0F2SU&amp;t=50s" rel="noopener" aria-label="Watch from 0:50 on YouTube">0:50</a></h3>
+<div class="prose">
+<p>Day one again: with Docker installed, open the repo, choose Reopen in Container, and wait for the first build. Your editor stays on your laptop; the terminal and build tools run inside, with your project folder mounted in. It runs, from the same file as everyone else.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-5">
+<h3>Week two: an AI agent without the prompts <a class="stamp" href="https://www.youtube.com/watch?v=T4D5Hy0F2SU&amp;t=67s" rel="noopener" aria-label="Watch from 1:07 on YouTube">1:07</a></h3>
+<div class="prose">
+<p>Week two, you want an AI agent to work without asking before every command. Anthropic&#39;s docs say commands Claude runs execute inside the container, not on your machine. In VS Code&#39;s beginner video, James Montemagno calls it &quot;a clean separation from your local machine.&quot;</p>
+</div>
+</section>
+<section class="chapter" id="chapter-6">
+<h3>The glass box has doors <a class="stamp" href="https://www.youtube.com/watch?v=T4D5Hy0F2SU&amp;t=83s" rel="noopener" aria-label="Watch from 1:23 on YouTube">1:23</a></h3>
+<div class="prose">
+<p>But this glass box has a door. Your project folder is your real repo, mounted in, so the agent can still change or delete any file in it. Door two: by default, VS Code reuses your Git credentials and forwards your SSH agent if one is running, so code inside could push as you. Door three is the network. Anthropic&#39;s reference firewall is optional: it blocks traffic by default, but still lets GitHub, npm and outbound SSH through.</p>
+<p>Anthropic warns that with prompts skipped, the container won&#39;t stop a malicious project stealing anything inside, even Claude&#39;s own login. Security firm Trail of Bits says: &quot;A container is containment, not a strong security boundary.&quot; Anthropic rates a virtual machine stronger.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-7">
+<h3>Risky repos and where it hurts <a class="stamp" href="https://www.youtube.com/watch?v=T4D5Hy0F2SU&amp;t=127s" rel="noopener" aria-label="Watch from 2:07 on YouTube">2:07</a></h3>
+<div class="prose">
+<p>A stranger&#39;s repo is risky too. Once it&#39;s open in a container, its setup scripts run by themselves, and initializeCommand runs on your machine. Where it hurts: on Mac and Windows, mounted folders are slower, so use a named volume. Windows container images aren&#39;t supported, and on Alpine some extensions may fail.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-8">
+<h3>Docker licensing and the safety checklist <a class="stamp" href="https://www.youtube.com/watch?v=T4D5Hy0F2SU&amp;t=145s" rel="noopener" aria-label="Watch from 2:25 on YouTube">2:25</a></h3>
+<div class="prose">
+<p>At work, Docker Desktop needs a paid plan once your company reaches 250 staff or 10 million dollars in revenue. So give every shared project one. Before an agent runs free, keep SSH keys and cloud credentials out, use short-lived, repo-scoped tokens, and open only repos you trust. A dev container fixes your setup, but it isn&#39;t a sealed security wall for your AI agent.</p>
+</div>
+</section>
+</section>
+<section id="facts">
+<h2>What the sources say</h2>
+<ul class="facts">
+<li>Dev containers are an open specification that lets you use a container as a full-featured development environment, described by a devcontainer.json file kept with the project. <span class="cite"><a href="https://containers.dev/" rel="noopener">containers.dev</a></span></li>
+<li>A devcontainer.json starts from one of three bases: a prebuilt image, a Dockerfile through the build setting, or Docker Compose through the dockerComposeFile and service settings. <span class="cite"><a href="https://containers.dev/implementors/spec/" rel="noopener">Dev Container Specification</a>, <a href="https://containers.dev/implementors/json_reference/" rel="noopener">devcontainer.json metadata reference</a></span></li>
+<li>The Dev Container CLI is the reference implementation of the specification, and tools such as GitHub Codespaces, DevPod and Ona, formerly Gitpod, read the same devcontainer.json format. <span class="cite"><a href="https://containers.dev/supporting" rel="noopener">containers.dev</a></span></li>
+<li>The onCreateCommand, updateContentCommand and postCreateCommand hooks run in sequence once, when the container is first created, while postStartCommand runs every time the container starts. <span class="cite"><a href="https://containers.dev/implementors/spec/" rel="noopener">Dev Container Specification</a>, <a href="https://containers.dev/implementors/json_reference/" rel="noopener">devcontainer.json metadata reference</a></span></li>
+<li>Anthropic says that even inside a dev container, Claude can still modify any file in the bind-mounted workspace, which appears directly on your host machine, and can reach anything the network policy allows. <span class="cite"><a href="https://code.claude.com/docs/en/devcontainer" rel="noopener">Development containers (Claude Code docs)</a>, <a href="https://code.claude.com/docs/en/sandbox-environments" rel="noopener">Choose a sandbox environment (Claude Code docs)</a></span></li>
+<li>Anthropic warns that when Claude Code runs with --dangerously-skip-permissions, a dev container does not stop a malicious project from exfiltrating anything inside the container, including the Claude Code credentials in ~/.claude. <span class="cite"><a href="https://code.claude.com/docs/en/devcontainer" rel="noopener">Anthropic</a></span></li>
+<li>By default the VS Code Dev Containers extension reuses your local Git credential helper inside the container and forwards your local SSH agent if one is running, and Trail of Bits notes that a forwarded SSH agent lets code in the container authenticate as you. <span class="cite"><a href="https://code.visualstudio.com/remote/advancedcontainers/sharing-git-credentials" rel="noopener">Microsoft</a>, <a href="https://github.com/trailofbits/claude-code-devcontainer" rel="noopener">Trail of Bits</a></span></li>
+<li>Anthropic&#39;s optional reference firewall sets the default policy to DROP for incoming, forwarded and outgoing traffic, yet it still allows GitHub&#39;s published IP ranges and outbound SSH on port 22 to any address. <span class="cite"><a href="https://github.com/anthropics/claude-code/blob/main/.devcontainer/init-firewall.sh" rel="noopener">init-firewall.sh in the claude-code repository</a>, <a href="https://code.claude.com/docs/en/devcontainer" rel="noopener">Development containers (Claude Code docs)</a></span></li>
+<li>On macOS and Windows, containers run in a virtual machine, so bind mounts can be slower for disk-heavy commands such as yarn install, and named volumes improve performance there. <span class="cite"><a href="https://code.visualstudio.com/remote/advancedcontainers/improve-performance" rel="noopener">Improve disk performance</a>, <a href="https://code.visualstudio.com/docs/devcontainers/containers" rel="noopener">Developing inside a Container</a></span></li>
+<li>Docker Desktop is free for personal use, education, non-commercial open source and businesses with fewer than 250 employees and under $10 million in annual revenue, and professional use in larger organisations needs a paid subscription. <span class="cite"><a href="https://docs.docker.com/subscription/desktop-license/" rel="noopener">Docker</a></span></li>
+</ul>
+</section>
+<section id="sources">
+<h2>Sources</h2>
+<ol class="sources">
+<li><a href="https://containers.dev/" rel="noopener">Development Containers</a> <span class="cite">containers.dev</span></li>
+<li><a href="https://containers.dev/implementors/spec/" rel="noopener">Dev Container Specification</a> <span class="cite">containers.dev</span></li>
+<li><a href="https://containers.dev/implementors/json_reference/" rel="noopener">devcontainer.json metadata reference</a> <span class="cite">containers.dev</span></li>
+<li><a href="https://containers.dev/implementors/features/" rel="noopener">containers.dev</a></li>
+<li><a href="https://containers.dev/supporting" rel="noopener">Supporting tools and services</a> <span class="cite">containers.dev</span></li>
+<li><a href="https://code.visualstudio.com/docs/devcontainers/containers" rel="noopener">Developing inside a Container</a> <span class="cite">Microsoft</span></li>
+<li><a href="https://code.visualstudio.com/remote/advancedcontainers/improve-performance" rel="noopener">Improve disk performance</a> <span class="cite">Microsoft</span></li>
+<li><a href="https://code.visualstudio.com/remote/advancedcontainers/change-default-source-mount" rel="noopener">code.visualstudio.com</a></li>
+<li><a href="https://code.visualstudio.com/remote/advancedcontainers/sharing-git-credentials" rel="noopener">Sharing Git credentials with your container</a> <span class="cite">Microsoft</span></li>
+<li><a href="https://code.claude.com/docs/en/devcontainer" rel="noopener">Development containers (Claude Code docs)</a> <span class="cite">Anthropic</span></li>
+<li><a href="https://code.claude.com/docs/en/sandbox-environments" rel="noopener">Choose a sandbox environment (Claude Code docs)</a> <span class="cite">Anthropic</span></li>
+<li><a href="https://github.com/anthropics/claude-code/blob/main/.devcontainer/devcontainer.json" rel="noopener">github.com</a></li>
+<li><a href="https://github.com/anthropics/claude-code/blob/main/.devcontainer/init-firewall.sh" rel="noopener">init-firewall.sh in the claude-code repository</a> <span class="cite">Anthropic</span></li>
+<li><a href="https://github.com/trailofbits/claude-code-devcontainer" rel="noopener">claude-code-devcontainer README</a> <span class="cite">Trail of Bits</span></li>
+<li><a href="https://orca.security/resources/blog/hacking-github-codespaces-rce-supply-chain-attack/" rel="noopener">orca.security</a></li>
+<li><a href="https://docs.docker.com/subscription/desktop-license/" rel="noopener">Docker Desktop license agreement</a> <span class="cite">Docker</span></li>
+<li><a href="https://www.youtube.com/watch?v=w3kI6XlZXZQ" rel="noopener">youtube.com</a></li>
+<li><a href="https://www.youtube.com/watch?v=Un2Nw00oL2s" rel="noopener">youtube.com</a></li>
+</ol>
+</section>
+<section id="more">
+<h2>More in Developer tools explained</h2>
+<ul class="cards">
+<li class="card">
+<div class="thumb">
+<img src="https://i.ytimg.com/vi/VscF36YrMNs/maxresdefault.jpg" alt="" width="480" height="270" loading="lazy">
+<span class="duration">2:42</span>
+</div>
+<div class="card-body">
+<h3 class="card-title"><a href="/kush-exe/git-bisect-explained/">Git Bisect Explained: Find the Bad Commit in About 10 Checks</a></h3>
+<p class="card-desc">Git bisect explained: mark one bad commit and an older good one, and Git&#39;s binary search finds which of the last thousand commits broke your code in about ten…</p>
+<p class="meta"><time datetime="2026-11-15">15 Nov 2026</time></p>
+</div>
+</li>
+<li class="card">
+<div class="thumb">
+<img src="https://i.ytimg.com/vi/m07OkAHbfaM/maxresdefault.jpg" alt="" width="480" height="270" loading="lazy">
+<span class="duration">2:51</span>
+</div>
+<div class="card-body">
+<h3 class="card-title"><a href="/kush-exe/git-worktree-explained/">Git Worktree Explained: Run Coding Agents in Parallel (and the Catch)</a></h3>
+<p class="card-desc">git worktree explained: one repository, several folders, each with its own branch checked out at once. We follow the example in git&#39;s own manual (an urgent fix…</p>
+<p class="meta"><time datetime="2026-11-03">3 Nov 2026</time></p>
+</div>
+</li>
+</ul>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p class="disclosure">This page is built from the video&#39;s script and published sources. The video uses AI illustrations; every fact listed here names its source.</p>
+<ul class="foot-links">
+<li><a href="https://www.youtube.com/@kushdotexe" rel="noopener">Kush_EXE on YouTube</a></li>
+<li><a href="/kush-exe/cheatsheets/">Cheat sheets</a></li>
+<li><a href="/kush-exe/feed.xml">RSS feed</a></li>
+<li><a href="/kush-exe/">All videos</a></li>
+</ul>
+</div>
+</footer>
+</body>
+</html>

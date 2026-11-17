@@ -5,8 +5,15 @@
 <link>https://kuzscotech.github.io/kush-exe/</link>
 <description>Developer tools and AI, explained in plain English.</description>
 <language>en</language>
-<lastBuildDate>Sun, 15 Nov 2026 15:00:37 GMT</lastBuildDate>
+<lastBuildDate>Tue, 17 Nov 2026 15:00:02 GMT</lastBuildDate>
 <atom:link href="https://kuzscotech.github.io/kush-exe/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Devcontainers Explained: One File for Your Team, and the AI Catch</title>
+<link>https://kuzscotech.github.io/kush-exe/devcontainers-explained/</link>
+<guid isPermaLink="true">https://kuzscotech.github.io/kush-exe/devcontainers-explained/</guid>
+<pubDate>Tue, 17 Nov 2026 15:00:02 GMT</pubDate>
+<description>Devcontainers explained: one devcontainer.json file sets up the same dev environment for your whole team, and here is the catch when you let an AI agent run…</description>
+</item>
 <item>
 <title>Git Bisect Explained: Find the Bad Commit in About 10 Checks</title>
 <link>https://kuzscotech.github.io/kush-exe/git-bisect-explained/</link>
