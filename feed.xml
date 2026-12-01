@@ -5,8 +5,29 @@
 <link>https://kuzscotech.github.io/kush-exe/</link>
 <description>Developer tools and AI, explained in plain English.</description>
 <language>en</language>
-<lastBuildDate>Tue, 17 Nov 2026 15:00:02 GMT</lastBuildDate>
+<lastBuildDate>Wed, 25 Nov 2026 23:58:25 GMT</lastBuildDate>
 <atom:link href="https://kuzscotech.github.io/kush-exe/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Google&#39;s AI Posted 6 Math Proofs in One Day — And Held Back the Lean Code</title>
+<link>https://kuzscotech.github.io/kush-exe/google-cogentic-6-math-papers/</link>
+<guid isPermaLink="true">https://kuzscotech.github.io/kush-exe/google-cogentic-6-math-papers/</guid>
+<pubDate>Wed, 25 Nov 2026 23:58:25 GMT</pubDate>
+<description>Six math papers dated November 25, 2026 appeared in a Google Research GitHub repository, produced by an AI system called Cogentic running Gemini 4. According…</description>
+</item>
+<item>
+<title>Claude&#39;s VP ≠ VNP Proof in Plain English: A 47-Year Math Puzzle</title>
+<link>https://kuzscotech.github.io/kush-exe/vp-vs-vnp-explained/</link>
+<guid isPermaLink="true">https://kuzscotech.github.io/kush-exe/vp-vs-vnp-explained/</guid>
+<pubDate>Tue, 24 Nov 2026 01:45:46 GMT</pubDate>
+<description>An AI called Claude, made by the company Anthropic, claims to have the answer to a math puzzle that has been open since 1979. It is written VP ≠ VNP. This…</description>
+</item>
+<item>
+<title>Claude&#39;s VP ≠ VNP Proof: 47 Years Open, Still Unchecked by Humans</title>
+<link>https://kuzscotech.github.io/kush-exe/anthropic-vp-vnp-proof/</link>
+<guid isPermaLink="true">https://kuzscotech.github.io/kush-exe/anthropic-vp-vnp-proof/</guid>
+<pubDate>Tue, 24 Nov 2026 01:03:51 GMT</pubDate>
+<description>On Nov 23, 2026, Anthropic merged a paper and a Lean 4 proof that claim VP ≠ VNP over every field. That is the algebraic version of P vs NP, posed by Leslie…</description>
+</item>
 <item>
 <title>Devcontainers Explained: One File for Your Team, and the AI Catch</title>
 <link>https://kuzscotech.github.io/kush-exe/devcontainers-explained/</link>
