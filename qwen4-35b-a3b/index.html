@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4 35B A3B Explained: 8 of 256 Experts Wake Per Token | Kush_EXE</title>
+<meta name="description" content="Qwen4 35B A3B has 35B parameters, but the model card says only 3B are activated on each token. This lesson reads the card&#39;s one parameter line piece by piece…">
+<meta name="color-scheme" content="dark light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://kuzscotech.github.io/kush-exe/qwen4-35b-a3b/">
+<link rel="stylesheet" href="/kush-exe/assets/site.css">
+<link rel="icon" href="/kush-exe/assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Kush_EXE" href="https://kuzscotech.github.io/kush-exe/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kush_EXE">
+<meta property="og:title" content="Qwen4 35B A3B Explained: 8 of 256 Experts Wake Per Token">
+<meta property="og:description" content="Qwen4 35B A3B has 35B parameters, but the model card says only 3B are activated on each token. This lesson reads the card&#39;s one parameter line piece by piece…">
+<meta property="og:url" content="https://kuzscotech.github.io/kush-exe/qwen4-35b-a3b/">
+<meta property="og:image" content="https://i.ytimg.com/vi/g4_D0xXYcl8/maxresdefault.jpg">
+<meta property="article:published_time" content="2026-12-08T15:00:36.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Qwen4 35B A3B Explained: 8 of 256 Experts Wake Per Token">
+<meta name="twitter:description" content="Qwen4 35B A3B has 35B parameters, but the model card says only 3B are activated on each token. This lesson reads the card&#39;s one parameter line piece by piece…">
+<meta name="twitter:image" content="https://i.ytimg.com/vi/g4_D0xXYcl8/maxresdefault.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Qwen4 35B A3B Explained: 8 of 256 Experts Wake Per Token","description":"Qwen4 35B A3B has 35B parameters, but the model card says only 3B are activated on each token. This lesson reads the card's one parameter line piece by piece…","thumbnailUrl":["https://i.ytimg.com/vi/g4_D0xXYcl8/maxresdefault.jpg"],"uploadDate":"2026-12-08T15:00:36.000Z","duration":"PT8M5S","embedUrl":"https://www.youtube-nocookie.com/embed/g4_D0xXYcl8","contentUrl":"https://www.youtube.com/watch?v=g4_D0xXYcl8","url":"https://kuzscotech.github.io/kush-exe/qwen4-35b-a3b/","hasPart":[{"@type":"Clip","name":"What A3B Means","startOffset":0,"endOffset":48,"url":"https://www.youtube.com/watch?v=g4_D0xXYcl8\u0026t=0s"},{"@type":"Clip","name":"Reading the Label","startOffset":48,"endOffset":163,"url":"https://www.youtube.com/watch?v=g4_D0xXYcl8\u0026t=48s"},{"@type":"Clip","name":"256 Experts, 9 at Work","startOffset":163,"endOffset":271,"url":"https://www.youtube.com/watch?v=g4_D0xXYcl8\u0026t=163s"},{"@type":"Clip","name":"Hybrid Attention, 1M Tokens","startOffset":271,"endOffset":393,"url":"https://www.youtube.com/watch?v=g4_D0xXYcl8\u0026t=271s"},{"@type":"Clip","name":"Recap and the Model Card","startOffset":393,"endOffset":485,"url":"https://www.youtube.com/watch?v=g4_D0xXYcl8\u0026t=393s"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kush_EXE","item":"https://kuzscotech.github.io/kush-exe/"},{"@type":"ListItem","position":2,"name":"AI news explained","item":"https://kuzscotech.github.io/kush-exe/ai/"},{"@type":"ListItem","position":3,"name":"Qwen4 35B A3B Explained: 8 of 256 Experts Wake Per Token","item":"https://kuzscotech.github.io/kush-exe/qwen4-35b-a3b/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="wordmark" href="/kush-exe/"><span class="prompt" aria-hidden="true">&gt;_</span> Kush_EXE</a>
+<nav class="site-nav" aria-label="Sections">
+<ul>
+<li><a href="/kush-exe/dev-tools/">Developer tools explained</a></li>
+<li><a href="/kush-exe/ai-detection/">AI detection explained</a></li>
+<li><a href="/kush-exe/ai/">AI news explained</a></li>
+<li><a href="https://www.youtube.com/@kushdotexe" rel="noopener">YouTube</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb">
+<ol>
+<li><a href="/kush-exe/">Home</a></li>
+<li><a href="/kush-exe/ai/">AI news explained</a></li>
+</ol>
+</nav>
+<h1>Qwen4 35B A3B Explained: 8 of 256 Experts Wake Per Token</h1>
+<p class="meta"><time datetime="2026-12-08">8 Dec 2026</time> · Runs 8:05</p>
+<div class="prose lede">
+<p>Qwen4 35B A3B has 35B parameters, but the model card says only 3B are activated on each token. This lesson reads the card&#39;s one parameter line piece by piece, so the name makes sense.</p>
+<p>You will see how a router picks 8 of 256 experts plus 1 shared expert for each token, why the layout mixes Gated DeltaNet with sparse attention, and what the card says about its 1,048,576-token context. Everything comes from the model card itself, with Qwen&#39;s claims attributed to Qwen and no benchmark scores.</p>
+</div>
+<div class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/g4_D0xXYcl8" title="Video: Qwen4 35B A3B Explained: 8 of 256 Experts Wake Per Token" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+<p class="cta"><a class="button" href="https://www.youtube.com/watch?v=g4_D0xXYcl8" rel="noopener">Watch on YouTube</a> <a class="button button-quiet" href="https://www.youtube.com/@kushdotexe?sub_confirmation=1" rel="noopener">Subscribe</a></p>
+<section id="chapters">
+<h2>In this video</h2>
+<ol class="toc">
+<li><a href="#chapter-1">What A3B Means</a></li>
+<li><a href="#chapter-2">Reading the Label</a></li>
+<li><a href="#chapter-3">256 Experts, 9 at Work</a></li>
+<li><a href="#chapter-4">Hybrid Attention, 1M Tokens</a></li>
+<li><a href="#chapter-5">Recap and the Model Card</a></li>
+</ol>
+<section class="chapter" id="chapter-1">
+<h3>What A3B Means <a class="stamp" href="https://www.youtube.com/watch?v=g4_D0xXYcl8&amp;t=0s" rel="noopener" aria-label="Watch from 0:00 on YouTube">0:00</a></h3>
+<div class="prose">
+<p>Thirty-five billion parameters. Only three billion at work on each token. That is the idea packed into one model name: Qwen4 35B A3B. This lesson explains one line from its model card on Hugging Face. The line reads: &quot;35B with 3B activated, plus 20B n-gram embedding and 2B MTP&quot;. The card credits the Qwen Team, and its citation entry for this model is dated December 2026.</p>
+<p>It calls the model a causal language model with a vision encoder: it writes text one piece after another, and it has a part that reads images. Three ideas, in order. First, how to read that one line. Second, the experts behind the word activated. Third, the attention layout Qwen credits for the long context.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-2">
+<h3>Reading the Label <a class="stamp" href="https://www.youtube.com/watch?v=g4_D0xXYcl8&amp;t=48s" rel="noopener" aria-label="Watch from 0:48 on YouTube">0:48</a></h3>
+<div class="prose">
+<p>Start with the label itself, one piece at a time. Here is the parameter line again, exactly as the model card prints it. First term: a parameter. A parameter is one learned number inside the model. Training sets these numbers, and the model uses them to produce every answer. So 35B is the card&#39;s main count: about 35 billion of them, before the pieces after plus. Second term: a token. A token is a word, or a piece of a word, that the model reads or writes.</p>
+<p>Now the next part of the line: 3B activated. On each token, only about 3 billion of those 35 billion parameters do the work. The rest are not used for that token. The next chapter shows how. Then comes the word plus. After it, the card lists two more pieces. The first is a 20B n-gram embedding. An n-gram is a short run of tokens. A bigram is two in a row; a trigram is three.</p>
+<p>An embedding is a lookup table: the model finds an entry and reads the numbers stored there. The card gives this table 10 million entries, for bigrams and trigrams, at layer 2. Qwen says n-gram embeddings improve model quality without extra compute or accelerator memory overhead. That is Qwen&#39;s own claim. The second piece is 2B MTP. MTP stands for multi-token prediction. The card describes this module as 1 layer, trained with multi-steps. The 20B and the 2B come after plus, as separate pieces.</p>
+<p>The card does not add them into one total, and neither does this lesson. Recap. A parameter is one learned number, and 35B is the card&#39;s main parameter count. 3B activated means roughly 3 billion of them work on each token. And the 20B n-gram embedding and 2B MTP are listed separately, after plus.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-3">
+<h3>256 Experts, 9 at Work <a class="stamp" href="https://www.youtube.com/watch?v=g4_D0xXYcl8&amp;t=163s" rel="noopener" aria-label="Watch from 2:43 on YouTube">2:43</a></h3>
+<div class="prose">
+<p>So how do only 3B of 35B parameters work on each token? The answer is a design called mixture of experts. A mixture of experts splits part of the model into many small sub-networks. Each one is called an expert. A small part called the router looks at each token and picks just a few experts to handle it. Qwen&#39;s model card lists 256 experts. For each token, 8 of the 256 routed experts switch on, plus 1 shared expert.</p>
+<p>Routed means the router chose them for this token. Shared means that one expert is used for every token. Every other expert sits out that token. That is why the card says 3B activated, not 35B. Now, where do the experts sit? The card lists 40 layers, each ending in a mixture-of-experts block. A layer is one processing step. Each token passes through all 40, one after another. So the expert step comes up 40 times for every token.</p>
+<p>Two more numbers set the size of the pieces. The hidden dimension is 2048: how many numbers describe each token inside the model. And each expert&#39;s intermediate dimension is 512: the width of the small working space inside one expert. Many small experts, few awake at once. That is how 35B sits on the label while 3B does the work. Recap. One: a mixture of experts splits the work across 256 small experts. Two: for each token, a router switches on 8 of them, plus 1 shared expert.</p>
+<p>Three: all 40 layers end in an expert block, and that routing is why only 3B are activated.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-4">
+<h3>Hybrid Attention, 1M Tokens <a class="stamp" href="https://www.youtube.com/watch?v=g4_D0xXYcl8&amp;t=271s" rel="noopener" aria-label="Watch from 4:31 on YouTube">4:31</a></h3>
+<div class="prose">
+<p>Third idea: attention. Qwen credits its attention mix for the long context. Attention is how a model looks back over earlier tokens to decide what comes next. Qwen describes this model as a hybrid of two kinds: linear attention and sparse attention. Linear attention keeps a running summary instead of rereading every earlier token. Here, that layer is called Gated DeltaNet. Sparse attention does reread, but only a chosen slice: on this card, a budget of 512 blocks or 2048 tokens.</p>
+<p>Now the layout. The card&#39;s hidden layout repeats one block 10 times: 3 Gated DeltaNet layers, then 1 Qwen Sparse Attention layer. Each layer is followed by an expert block from the last chapter. Do the arithmetic: 10 times 3 is 30 linear-attention layers, and 10 times 1 is 10 sparse ones. Three to one. Why mix them? Qwen credits the hybrid with faster inference and a drastically reduced cache footprint. The cache is the memory a model keeps of the earlier tokens while it works.</p>
+<p>And Qwen says the hybrid, with its smaller cache, is what enables &quot;a native 1,000,000-token context window.&quot; A context window is how many tokens the model can hold at once, its own answer included. The exact figure sits on the card&#39;s last overview line: &quot;Context Length: 1,048,576 natively.&quot; In plain words, that is just over one million tokens. Qwen suggests up to about 262 thousand output tokens for reasoning and 131 thousand for the answer.</p>
+<p>Recap. One: attention is how a model looks back, and this one mixes linear and sparse kinds. Two: the layout repeats 3 Gated DeltaNet layers and 1 sparse layer, 10 times over, so 30 and 10. Three: Qwen credits that mix with a smaller cache and a native million-token window; the card lists 1,048,576.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-5">
+<h3>Recap and the Model Card <a class="stamp" href="https://www.youtube.com/watch?v=g4_D0xXYcl8&amp;t=393s" rel="noopener" aria-label="Watch from 6:33 on YouTube">6:33</a></h3>
+<div class="prose">
+<p>Back to the line we started with: &quot;35B with 3B activated, plus 20B n-gram embedding and 2B MTP&quot;. 35 billion is the card&#39;s main count; about 3 billion works on each token. For each token, a router picks 8 of 256 experts; 1 shared expert always joins them. The 20B n-gram embedding and 2B MTP come after the word plus, listed separately. Qwen credits the linear-and-sparse mix for the long context. By the card&#39;s layout, it&#39;s 3 linear layers to 1 sparse. The card&#39;s exact line: &quot;Context Length: 1,048,576 natively.&quot;</p>
+<p>The full card is public on Hugging Face, at Qwen slash Qwen4-35B-A3B, under the apache-2.0 license. There, reasoning effort sets the thinking level: xhigh, high by default, low, or off. Qwen&#39;s own note: in multi-turn agentic tasks, lower effort doesn&#39;t always save time overall. For production, Qwen strongly recommends SGLang, vLLM and TokenSpeed. For local use, it names llama.cpp, ollama and others. Its benchmarks appear only as an image, partly cited from third parties, partly from Qwen&#39;s own Work360.</p>
+<p>Qwen4 35B A3B: a 35B model that puts about 3B to work on each token.</p>
+</div>
+</section>
+</section>
+<section id="facts">
+<h2>What the sources say</h2>
+<ul class="facts">
+<li>Qwen&#39;s model card for Qwen4-35B-A3B gives the parameter count as 35B with 3B activated, plus a 20B n-gram embedding and a 2B MTP module. <span class="cite"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">Qwen Team, Alibaba Group (Hugging Face)</a></span></li>
+<li>The model is a mixture of experts with 256 experts, and for each token 8 routed experts and 1 shared expert are activated, with an expert intermediate dimension of 512. <span class="cite"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">Qwen Team, Alibaba Group (Hugging Face)</a></span></li>
+<li>The model has 40 layers in a repeating layout: 10 times a block of 3 Gated DeltaNet linear attention layers, each followed by an MoE layer, then 1 Qwen Sparse Attention layer followed by an MoE layer. <span class="cite"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">Qwen Team, Alibaba Group (Hugging Face)</a></span></li>
+<li>Qwen says the architecture is a hybrid of linear attention and sparse attention, which it credits with faster inference and a drastically reduced cache footprint, enabling a native 1,000,000-token context window. <span class="cite"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">Qwen Team, Alibaba Group (Hugging Face)</a></span></li>
+<li>The model card lists the context length as 1,048,576 tokens natively. <span class="cite"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">Qwen Team, Alibaba Group (Hugging Face)</a></span></li>
+<li>The n-gram embedding table is listed with 10,000,000 entries for bigrams and trigrams at layer 2, and Qwen claims that n-gram embeddings improve quality without extra compute or accelerator memory overhead. <span class="cite"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">Qwen Team, Alibaba Group (Hugging Face)</a></span></li>
+<li>The card describes the multi-token prediction (MTP) module as 1 layer, trained with multi-steps. <span class="cite"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">Qwen Team, Alibaba Group (Hugging Face)</a></span></li>
+<li>Qwen4-35B-A3B is a causal language model with a vision encoder, released under the apache-2.0 license, and its citation entry credits the Qwen Team and is dated December 2026. <span class="cite"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">Qwen Team, Alibaba Group (Hugging Face)</a></span></li>
+<li>Thinking is controlled with reasoning_effort levels xhigh, high, low and off, with high as the default setting. <span class="cite"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">Qwen Team, Alibaba Group (Hugging Face)</a></span></li>
+<li>Qwen recommends reaching the model through APIs, strongly recommends SGLang, vLLM and TokenSpeed for production serving, and names llama.cpp, ollama, unsloth, mlx-vlm and LiteRT-LM for local use. <span class="cite"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">Qwen Team, Alibaba Group (Hugging Face)</a></span></li>
+</ul>
+</section>
+<section id="sources">
+<h2>Sources</h2>
+<ol class="sources">
+<li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">Qwen4-35B-A3B model card</a> <span class="cite">Qwen Team, Alibaba Group (Hugging Face)</span></li>
+</ol>
+</section>
+<section id="more">
+<h2>More in AI news explained</h2>
+<ul class="cards">
+<li class="card">
+<div class="thumb">
+<img src="https://i.ytimg.com/vi/W3WZZKPpbYA/maxresdefault.jpg" alt="" width="480" height="270" loading="lazy">
+<span class="duration">4:54</span>
+</div>
+<div class="card-body">
+<h3 class="card-title"><a href="/kush-exe/google-cogentic-6-math-papers/">Google&#39;s AI Posted 6 Math Proofs in One Day — And Held Back the Lean Code</a></h3>
+<p class="card-desc">Six math papers dated November 25, 2026 appeared in a Google Research GitHub repository, produced by an AI system called Cogentic running Gemini 4. According…</p>
+<p class="meta"><time datetime="2026-11-25">25 Nov 2026</time></p>
+</div>
+</li>
+<li class="card">
+<div class="thumb">
+<img src="https://i.ytimg.com/vi/9xewmlUQl2o/maxresdefault.jpg" alt="" width="480" height="270" loading="lazy">
+<span class="duration">3:44</span>
+</div>
+<div class="card-body">
+<h3 class="card-title"><a href="/kush-exe/vp-vs-vnp-explained/">Claude&#39;s VP ≠ VNP Proof in Plain English: A 47-Year Math Puzzle</a></h3>
+<p class="card-desc">An AI called Claude, made by the company Anthropic, claims to have the answer to a math puzzle that has been open since 1979. It is written VP ≠ VNP. This…</p>
+<p class="meta"><time datetime="2026-11-24">24 Nov 2026</time></p>
+</div>
+</li>
+<li class="card">
+<div class="thumb">
+<img src="https://i.ytimg.com/vi/UuOiRi9T-9c/maxresdefault.jpg" alt="" width="480" height="270" loading="lazy">
+<span class="duration">4:59</span>
+</div>
+<div class="card-body">
+<h3 class="card-title"><a href="/kush-exe/anthropic-vp-vnp-proof/">Claude&#39;s VP ≠ VNP Proof: 47 Years Open, Still Unchecked by Humans</a></h3>
+<p class="card-desc">On Nov 23, 2026, Anthropic merged a paper and a Lean 4 proof that claim VP ≠ VNP over every field. That is the algebraic version of P vs NP, posed by Leslie…</p>
+<p class="meta"><time datetime="2026-11-24">24 Nov 2026</time></p>
+</div>
+</li>
+<li class="card">
+<div class="thumb">
+<img src="https://i.ytimg.com/vi/PkyZfPJTVaE/maxresdefault.jpg" alt="" width="480" height="270" loading="lazy">
+<span class="duration">2:44</span>
+</div>
+<div class="card-body">
+<h3 class="card-title"><a href="/kush-exe/can-you-trust-chatgpt-to-tell-you-if-a-photo-is-ai/">Can you trust ChatGPT to tell you if a photo is AI?</a></h3>
+<p class="card-desc">ChatGPT made this picture of a man at a mailbox. Then, when researchers at the Brennan Center for Justice asked six chatbots whether it was AI-made, ChatGPT…</p>
+<p class="meta"><time datetime="2026-10-30">30 Oct 2026</time></p>
+</div>
+</li>
+</ul>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p class="disclosure">This page is built from the video&#39;s script and published sources. The video uses AI illustrations; every fact listed here names its source.</p>
+<ul class="foot-links">
+<li><a href="https://www.youtube.com/@kushdotexe" rel="noopener">Kush_EXE on YouTube</a></li>
+<li><a href="/kush-exe/cheatsheets/">Cheat sheets</a></li>
+<li><a href="/kush-exe/feed.xml">RSS feed</a></li>
+<li><a href="/kush-exe/">All videos</a></li>
+</ul>
+</div>
+</footer>
+</body>
+</html>
