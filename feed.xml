@@ -5,8 +5,15 @@
 <link>https://kuzscotech.github.io/kush-exe/</link>
 <description>Developer tools and AI, explained in plain English.</description>
 <language>en</language>
-<lastBuildDate>Fri, 11 Dec 2026 06:15:01 GMT</lastBuildDate>
+<lastBuildDate>Sun, 13 Dec 2026 15:00:07 GMT</lastBuildDate>
 <atom:link href="https://kuzscotech.github.io/kush-exe/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Claude abc conjecture: what the 41 Lean files do and don&#39;t show</title>
+<link>https://kuzscotech.github.io/kush-exe/claude-abc-conjecture/</link>
+<guid isPermaLink="true">https://kuzscotech.github.io/kush-exe/claude-abc-conjecture/</guid>
+<pubDate>Sun, 13 Dec 2026 15:00:07 GMT</pubDate>
+<description>The Claude abc conjecture claim, explained: on December 7, 2026, mathematician Levent Alpöge posted on X that he and an unnamed colleague obtained a list of…</description>
+</item>
 <item>
 <title>Claude Duet Works Before You Ask: Qwen-SVG, AlphaFold Kinome &amp; Reflex 2 | AI NEWS</title>
 <link>https://kuzscotech.github.io/kush-exe/claude-duet-anthropic-proactive-work-agent-ai-news/</link>

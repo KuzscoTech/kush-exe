@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude abc conjecture: what the 41 Lean files do and don&#39;t show | Kush_EXE</title>
+<meta name="description" content="The Claude abc conjecture claim, explained: on December 7, 2026, mathematician Levent Alpöge posted on X that he and an unnamed colleague obtained a list of…">
+<meta name="color-scheme" content="dark light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://kuzscotech.github.io/kush-exe/claude-abc-conjecture/">
+<link rel="stylesheet" href="/kush-exe/assets/site.css">
+<link rel="icon" href="/kush-exe/assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Kush_EXE" href="https://kuzscotech.github.io/kush-exe/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kush_EXE">
+<meta property="og:title" content="Claude abc conjecture: what the 41 Lean files do and don&#39;t show">
+<meta property="og:description" content="The Claude abc conjecture claim, explained: on December 7, 2026, mathematician Levent Alpöge posted on X that he and an unnamed colleague obtained a list of…">
+<meta property="og:url" content="https://kuzscotech.github.io/kush-exe/claude-abc-conjecture/">
+<meta property="og:image" content="https://i.ytimg.com/vi/V-e1BYFrfjk/maxresdefault.jpg">
+<meta property="article:published_time" content="2026-12-13T15:00:07.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude abc conjecture: what the 41 Lean files do and don&#39;t show">
+<meta name="twitter:description" content="The Claude abc conjecture claim, explained: on December 7, 2026, mathematician Levent Alpöge posted on X that he and an unnamed colleague obtained a list of…">
+<meta name="twitter:image" content="https://i.ytimg.com/vi/V-e1BYFrfjk/maxresdefault.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Claude abc conjecture: what the 41 Lean files do and don't show","description":"The Claude abc conjecture claim, explained: on December 7, 2026, mathematician Levent Alpöge posted on X that he and an unnamed colleague obtained a list of…","thumbnailUrl":["https://i.ytimg.com/vi/V-e1BYFrfjk/maxresdefault.jpg"],"uploadDate":"2026-12-13T15:00:07.000Z","duration":"PT7M49S","embedUrl":"https://www.youtube-nocookie.com/embed/V-e1BYFrfjk","contentUrl":"https://www.youtube.com/watch?v=V-e1BYFrfjk","url":"https://kuzscotech.github.io/kush-exe/claude-abc-conjecture/","hasPart":[{"@type":"Clip","name":"A claim, not a proof","startOffset":0,"endOffset":52,"url":"https://www.youtube.com/watch?v=V-e1BYFrfjk\u0026t=0s"},{"@type":"Clip","name":"What the abc conjecture says","startOffset":52,"endOffset":167,"url":"https://www.youtube.com/watch?v=V-e1BYFrfjk\u0026t=52s"},{"@type":"Clip","name":"Inside the 41 Lean files","startOffset":167,"endOffset":294,"url":"https://www.youtube.com/watch?v=V-e1BYFrfjk\u0026t=167s"},{"@type":"Clip","name":"What sorry does in Lean","startOffset":294,"endOffset":396,"url":"https://www.youtube.com/watch?v=V-e1BYFrfjk\u0026t=294s"},{"@type":"Clip","name":"Where it stands","startOffset":396,"endOffset":469,"url":"https://www.youtube.com/watch?v=V-e1BYFrfjk\u0026t=396s"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kush_EXE","item":"https://kuzscotech.github.io/kush-exe/"},{"@type":"ListItem","position":2,"name":"AI news explained","item":"https://kuzscotech.github.io/kush-exe/ai/"},{"@type":"ListItem","position":3,"name":"Claude abc conjecture: what the 41 Lean files do and don't show","item":"https://kuzscotech.github.io/kush-exe/claude-abc-conjecture/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="wordmark" href="/kush-exe/"><span class="prompt" aria-hidden="true">&gt;_</span> Kush_EXE</a>
+<nav class="site-nav" aria-label="Sections">
+<ul>
+<li><a href="/kush-exe/dev-tools/">Developer tools explained</a></li>
+<li><a href="/kush-exe/ai-detection/">AI detection explained</a></li>
+<li><a href="/kush-exe/ai/">AI news explained</a></li>
+<li><a href="https://www.youtube.com/@kushdotexe" rel="noopener">YouTube</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb">
+<ol>
+<li><a href="/kush-exe/">Home</a></li>
+<li><a href="/kush-exe/ai/">AI news explained</a></li>
+</ol>
+</nav>
+<h1>Claude abc conjecture: what the 41 Lean files do and don&#39;t show</h1>
+<p class="meta"><time datetime="2026-12-13">13 Dec 2026</time> · Runs 7:49</p>
+<div class="prose lede">
+<p>The Claude abc conjecture claim, explained: on December 7, 2026, mathematician Levent Alpöge posted on X that he and an unnamed colleague obtained a list of results, with the abc conjecture first, &quot;heavily heavily using Claude&quot;. The proofs are not public yet, so this is a claim, not a proof.</p>
+<p>The file he linked holds 41 Lean statement files (7,424 lines in all, as checked Dec 8, 2026), and each one leaves its main theorem as sorry. This lesson covers what the abc conjecture says, what sorry does in Lean, and where things stand. As of Dec 8, no statement from Anthropic had been found.</p>
+</div>
+<div class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/V-e1BYFrfjk" title="Video: Claude abc conjecture: what the 41 Lean files do and don&#39;t show" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+<p class="cta"><a class="button" href="https://www.youtube.com/watch?v=V-e1BYFrfjk" rel="noopener">Watch on YouTube</a> <a class="button button-quiet" href="https://www.youtube.com/@kushdotexe?sub_confirmation=1" rel="noopener">Subscribe</a></p>
+<section id="chapters">
+<h2>In this video</h2>
+<ol class="toc">
+<li><a href="#chapter-1">A claim, not a proof</a></li>
+<li><a href="#chapter-2">What the abc conjecture says</a></li>
+<li><a href="#chapter-3">Inside the 41 Lean files</a></li>
+<li><a href="#chapter-4">What sorry does in Lean</a></li>
+<li><a href="#chapter-5">Where it stands</a></li>
+</ol>
+<section class="chapter" id="chapter-1">
+<h3>A claim, not a proof <a class="stamp" href="https://www.youtube.com/watch?v=V-e1BYFrfjk&amp;t=0s" rel="noopener" aria-label="Watch from 0:00 on YouTube">0:00</a></h3>
+<div class="prose">
+<p>A mathematician claims the abc conjecture, with Claude&#39;s help. The proofs are not public. On December 7, 2026, at 3:21 in the afternoon Pacific time, Levent Alpöge posted on X. He wrote that he and an unnamed colleague got a list of results &quot;heavily heavily using Claude.&quot; Item one on that list is abc. The proofs are not out. His post says &quot;it&#39;ll be out soon.&quot; For now, the post links to one file. It holds statements, not proofs. His own homepage lists Anthropic as an affiliation.</p>
+<p>As of December 8, no statement from Anthropic had been found, and press reports from ForkLog and CryptoSlate carried none. So for now, this is a claim, not a proof. This lesson covers what abc says, what is in that file, what the Lean word sorry means, and where things stand.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-2">
+<h3>What the abc conjecture says <a class="stamp" href="https://www.youtube.com/watch?v=V-e1BYFrfjk&amp;t=52s" rel="noopener" aria-label="Watch from 0:52 on YouTube">0:52</a></h3>
+<div class="prose">
+<p>First, the conjecture itself. Take three positive whole numbers, a, b and c, where a plus b equals c. They must be coprime. That means they share no prime factor. Now the key word: the radical, written rad of abc. Multiply a, b and c together. List every prime that divides the result, each one once. Multiply those primes. That product is the radical. Roughly, abc says the radical is rarely much smaller than c. Precisely: pick any number epsilon above zero.</p>
+<p>Then only finitely many triples have c bigger than rad of abc to the power one plus epsilon. Finitely many means the list of exceptions ends, for every epsilon you pick. Joseph Oesterlé and David Masser proposed it in 1985. Why does it matter? Quanta Magazine explains that because a plus b equals c is so simple, many other problems turn out to depend on it. Fermat&#39;s Last Theorem is one. Catalan&#39;s conjecture is another: 8 and 9 are the only two consecutive perfect powers.</p>
+<p>One warning before we go on. abc already has an older, separate claim attached to it. In 2012, Shinichi Mochizuki of Kyoto University posted papers, more than 500 pages, put forward as a proof of abc. In 2018, two mathematicians described a serious gap in them, one they called unfixable. Mochizuki rejected that. His papers appeared in the journal PRIMS in 2021. The mainstream math community still regards abc as unproven. Recap. One: abc is about a plus b equals c, with coprime numbers.</p>
+<p>Two: the radical multiplies the distinct primes, and c gets far above it only rarely. Three: Mochizuki&#39;s dispute is a different story from this claim.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-3">
+<h3>Inside the 41 Lean files <a class="stamp" href="https://www.youtube.com/watch?v=V-e1BYFrfjk&amp;t=167s" rel="noopener" aria-label="Watch from 2:47 on YouTube">2:47</a></h3>
+<div class="prose">
+<p>So what did Alpöge actually put out on December 7? His post lists 8 numbered items, and abc is item 1. Our snapshot of his statements file was checked December 8, 2026, at 5:50 AM Pacific: 69,913 bytes. Inside are 41 Lean files, 7,424 lines in all. In Lean, you write a mathematical statement as code, and then a proof of it. A statement on its own is not a proof. Three files carry abc by name. They run 51, 89 and 72 lines.</p>
+<p>Now, the rational-number abc file itself. Here is what it states, in plain words. Take coprime positive whole numbers a and b, with a plus b equal to c. Then c is at most a constant K, times the radical of abc raised to the power one-plus-epsilon. Here epsilon is one divided by n-plus-one, so the statement covers every n at once. And K is written out in full: a tower of three 2s, with 12n-plus-90 as the top exponent.</p>
+<p>A statement with its constant spelled out is called effective. So this file states an effective form of abc. But is it really abc, or a look-alike with a famous name? Riccardo Brasca built a public repository that checks the statements, not the proofs, in Lean. His comparison files show that Alpöge&#39;s abc statement, taken as an assumption, implies the abc statement in Google DeepMind&#39;s formal-conjectures library.</p>
+<p>Those comparison proofs use no sorry, Lean&#39;s placeholder for a missing proof. So the file&#39;s abc is at least as strong as the standard formal one. But the same repository says plainly that nothing in its Statements folder is proved. Recap. One: the release is 41 Lean files of statements. Two: one of them states an effective form of abc, at least as strong as the standard one. Three: no proofs are inside.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-4">
+<h3>What sorry does in Lean <a class="stamp" href="https://www.youtube.com/watch?v=V-e1BYFrfjk&amp;t=294s" rel="noopener" aria-label="Watch from 4:54 on YouTube">4:54</a></h3>
+<div class="prose">
+<p>Next, the word at the heart of this story: sorry. In Lean, sorry lets a statement stand without a proof. The official Lean reference says sorry is built on an axiom called sorryAx. It says that axiom is not meant for finished proofs, because it &quot;can be used to prove anything&quot;. And Lean always gives a warning when sorry is present. The Lean community&#39;s own guide makes the same point with a simple example.</p>
+<p>You can define and name the statement that 2 plus 2 equals 5. That does not prove 2 plus 2 equals 5. Now look at Alpöge&#39;s statements. All 41 main theorems read the same way. In each one, the statement is named, and where the proof would go, there is just the word sorry. So how can anyone check a headline saying AI proved something in Lean? The same guide gives checks. Here are three.</p>
+<p>First, the code sits in a proper repository, and the command lake build finishes without errors. Second, the command print axioms, run on the main theorem, lists nothing beyond three standard axioms: propext, Classical.choice and Quot.sound. If sorryAx shows up in that list, the guide says the proof is incomplete. Third, an expert confirms the statement matches the real math, because the guide says it is &quot;very easy&quot; to give a complicated statement a famous name. Recap. One: sorry means the proof is not there yet.</p>
+<p>Two: a finished proof builds, shows no axioms beyond the standard ones, and an expert confirms the statement. Three: all 41 of Alpöge&#39;s main theorems are left as sorry, so the abc result is claimed, not proved.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-5">
+<h3>Where it stands <a class="stamp" href="https://www.youtube.com/watch?v=V-e1BYFrfjk&amp;t=396s" rel="noopener" aria-label="Watch from 6:36 on YouTube">6:36</a></h3>
+<div class="prose">
+<p>So where does the abc claim stand today? Three points. One. The abc conjecture is a simple statement about a plus b equals c, with deep reach. And this new claim is separate from Mochizuki&#39;s disputed papers. Two. The December 7 release is 41 Lean files of statements, as checked on December 8. Every main theorem in them is left as sorry: stated, but not proved. Three. The proofs are not public. As of December 9, Alpöge has no abc paper on arXiv.</p>
+<p>No statement from Anthropic was found, and press reports say checking must wait for the full proofs. To follow it from public sources, three places help. First, Alpöge&#39;s homepage and his arXiv listing. About the proofs, his post says &quot;it&#39;ll be out soon.&quot; Second, the Lean community&#39;s guide, &quot;Did you prove it?&quot;, with the checks a finished Lean proof has to pass. Third, Riccardo Brasca&#39;s public repository, which compares these statements with Google DeepMind&#39;s formal-conjectures library. Forty-one statements, zero public proofs: the abc proof is claimed, not verified.</p>
+</div>
+</section>
+</section>
+<section id="facts">
+<h2>What the sources say</h2>
+<ul class="facts">
+<li>On December 7, 2026, Levent Alpöge posted on X that he and an unnamed colleague obtained a list of results &quot;heavily heavily using Claude&quot;, and the first item on the list is the abc conjecture. <span class="cite"><a href="https://x.com/__alpoge__/status/2130080183470411888" rel="noopener">X</a></span></li>
+<li>In that post Alpöge says the proofs are not public yet, and for now he links only to a file of statements. <span class="cite"><a href="https://x.com/__alpoge__/status/2130080183470411888" rel="noopener">X</a></span></li>
+<li>The statements archive he linked holds 41 Lean files with 7,424 lines in total, and a recheck on December 9, 2026 found it unchanged at 69,913 bytes. <span class="cite"><a href="https://alpo.ge/statements_only.tar.gz" rel="noopener">Levent Alpöge</a></span></li>
+<li>In Lean, the word sorry lets a statement stand without a proof; the official reference says the axiom behind it is not meant to appear in finished proofs, because it can be used to prove anything. <span class="cite"><a href="https://lean-lang.org/doc/reference/latest/Axioms/" rel="noopener">The Lean Language Reference: Axioms</a>, <a href="https://lean-lang.org/theorem_proving_in_lean4/Interacting-with-Lean/" rel="noopener">Theorem Proving in Lean 4: Interacting with Lean</a></span></li>
+<li>The abc conjecture dates to 1985 and is about coprime positive whole numbers with a + b = c: for any epsilon above zero, only finitely many such triples have c larger than rad(abc) to the power 1 + epsilon, where rad is the product of the distinct primes. <span class="cite"><a href="https://en.wikipedia.org/wiki/Abc_conjecture" rel="noopener">Wikipedia</a>, <a href="https://ncatlab.org/nlab/show/abc+conjecture" rel="noopener">nLab</a></span></li>
+<li>Quanta Magazine explains that because the equation a + b = c is so simple, a wide range of other problems fall under the abc conjecture&#39;s sway, including Fermat&#39;s Last Theorem and Catalan&#39;s Conjecture. <span class="cite"><a href="https://www.quantamagazine.org/titans-of-mathematics-clash-over-epic-proof-of-abc-conjecture-20180920/" rel="noopener">Quanta Magazine</a></span></li>
+<li>An older and separate abc story involves Shinichi Mochizuki&#39;s papers from 2012, which Peter Scholze and Jakob Stix said in 2018 contain a serious gap, a view Mochizuki rejected; it has nothing to do with the December 2026 claim. <span class="cite"><a href="https://www.quantamagazine.org/titans-of-mathematics-clash-over-epic-proof-of-abc-conjecture-20180920/" rel="noopener">Quanta Magazine</a></span></li>
+<li>As of December 9, 2026, Alpöge&#39;s newest arXiv paper is arXiv:2611.26772, submitted on November 19, 2026, on the three-dimensional Euler equations, and no abc paper from him is listed. <span class="cite"><a href="https://arxiv.org/search/?query=Alpoge&amp;searchtype=author&amp;abstracts=hide&amp;order=-announced_date_first&amp;size=25" rel="noopener">arXiv</a></span></li>
+<li>The Lean community&#39;s guide notes that naming a statement is not proving it, and suggests checking that the code builds, that the main theorem uses only the standard axioms, and that an expert confirms the statement matches the real claim. <span class="cite"><a href="https://leanprover-community.github.io/did_you_prove_it.html" rel="noopener">Lean Community</a></span></li>
+<li>Riccardo Brasca&#39;s public repository says nothing in its Statements folder is proved, and its comparison files show that Alpöge&#39;s abc statement, if assumed, implies the abc statement in Google DeepMind&#39;s formal-conjectures library. <span class="cite"><a href="https://github.com/riccardobrasca/statements_12_07" rel="noopener">GitHub</a></span></li>
+</ul>
+</section>
+<section id="sources">
+<h2>Sources</h2>
+<ol class="sources">
+<li><a href="https://x.com/__alpoge__/status/2130080183470411888" rel="noopener">Levent Alpöge announcement post on X</a> <span class="cite">X</span></li>
+<li><a href="https://alpo.ge/statements_only.tar.gz" rel="noopener">statements_only.tar.gz (41 Lean statement files)</a> <span class="cite">Levent Alpöge</span></li>
+<li><a href="https://alpo.ge/" rel="noopener">alpo.ge</a></li>
+<li><a href="https://arxiv.org/search/?query=Alpoge&amp;searchtype=author&amp;abstracts=hide&amp;order=-announced_date_first&amp;size=25" rel="noopener">arXiv author search: Alpoge, newest first</a> <span class="cite">arXiv</span></li>
+<li><a href="https://lean-lang.org/doc/reference/latest/Axioms/" rel="noopener">The Lean Language Reference: Axioms</a> <span class="cite">Lean FRO</span></li>
+<li><a href="https://lean-lang.org/theorem_proving_in_lean4/Interacting-with-Lean/" rel="noopener">Theorem Proving in Lean 4: Interacting with Lean</a> <span class="cite">Lean FRO</span></li>
+<li><a href="https://leanprover-community.github.io/did_you_prove_it.html" rel="noopener">Did you prove it?</a> <span class="cite">Lean Community</span></li>
+<li><a href="https://github.com/riccardobrasca/statements_12_07" rel="noopener">statements_12_07: Lean 4 statements of 41 conjectures</a> <span class="cite">GitHub</span></li>
+<li><a href="https://ncatlab.org/nlab/show/abc+conjecture" rel="noopener">nLab: abc conjecture</a> <span class="cite">nLab</span></li>
+<li><a href="https://en.wikipedia.org/wiki/Abc_conjecture" rel="noopener">abc conjecture</a> <span class="cite">Wikipedia</span></li>
+<li><a href="https://www.quantamagazine.org/titans-of-mathematics-clash-over-epic-proof-of-abc-conjecture-20180920/" rel="noopener">Titans of Mathematics Clash Over Epic Proof of ABC Conjecture</a> <span class="cite">Quanta Magazine</span></li>
+<li><a href="https://cryptoslate.com/mathematician-claims-a-claude-assisted-proof-of-the-abc-conjecture/" rel="noopener">cryptoslate.com</a></li>
+<li><a href="https://forklog.com/en/anthropic-mathematician-claims-new-breakthrough-with-claude/" rel="noopener">forklog.com</a></li>
+<li><a href="https://www.aichatdaily.com/ai-models/anthropic-mathematician-claims-abc-conjecture-proof-made-claude" rel="noopener">aichatdaily.com</a></li>
+</ol>
+</section>
+<section id="more">
+<h2>More in AI news explained</h2>
+<ul class="cards">
+<li class="card">
+<div class="thumb">
+<img src="https://i.ytimg.com/vi/xYAIpSTjz4k/maxresdefault.jpg" alt="" width="480" height="270" loading="lazy">
+<span class="duration">9:08</span>
+</div>
+<div class="card-body">
+<h3 class="card-title"><a href="/kush-exe/claude-duet-anthropic-proactive-work-agent-ai-news/">Claude Duet Works Before You Ask: Qwen-SVG, AlphaFold Kinome &amp; Reflex 2 | AI NEWS</a></h3>
+<p class="card-desc">Claude Duet opened up today as Anthropic&#39;s proactive work agent across email and calendar, and on Anthropic&#39;s own safety page routines running while you&#39;re…</p>
+<p class="meta"><time datetime="2026-12-11">11 Dec 2026</time></p>
+</div>
+</li>
+<li class="card">
+<div class="thumb">
+<img src="https://i.ytimg.com/vi/R7EgWR9u5fc/maxresdefault.jpg" alt="" width="480" height="270" loading="lazy">
+<span class="duration">13:39</span>
+</div>
+<div class="card-body">
+<h3 class="card-title"><a href="/kush-exe/gpt-6-3-real-time-agent-ai-news/">GPT-6.3 Real-Time Agent LEAK?! Google Minis, Familiar-1 &amp; Mazda AI | AI NEWS</a></h3>
+<p class="card-desc">AI agents stopped waiting their turn today. OpenAI + Mazda showed an agent spending 24 hours reshaping a CX-5 front bumper (and accidentally making the rear…</p>
+<p class="meta"><time datetime="2026-12-10">10 Dec 2026</time></p>
+</div>
+</li>
+<li class="card">
+<div class="thumb">
+<img src="https://i.ytimg.com/vi/g4_D0xXYcl8/maxresdefault.jpg" alt="" width="480" height="270" loading="lazy">
+<span class="duration">8:05</span>
+</div>
+<div class="card-body">
+<h3 class="card-title"><a href="/kush-exe/qwen4-35b-a3b/">Qwen4 35B A3B Explained: 8 of 256 Experts Wake Per Token</a></h3>
+<p class="card-desc">Qwen4 35B A3B has 35B parameters, but the model card says only 3B are activated on each token. This lesson reads the card&#39;s one parameter line piece by piece…</p>
+<p class="meta"><time datetime="2026-12-08">8 Dec 2026</time></p>
+</div>
+</li>
+<li class="card">
+<div class="thumb">
+<img src="https://i.ytimg.com/vi/W3WZZKPpbYA/maxresdefault.jpg" alt="" width="480" height="270" loading="lazy">
+<span class="duration">4:54</span>
+</div>
+<div class="card-body">
+<h3 class="card-title"><a href="/kush-exe/google-cogentic-6-math-papers/">Google&#39;s AI Posted 6 Math Proofs in One Day — And Held Back the Lean Code</a></h3>
+<p class="card-desc">Six math papers dated November 25, 2026 appeared in a Google Research GitHub repository, produced by an AI system called Cogentic running Gemini 4. According…</p>
+<p class="meta"><time datetime="2026-11-25">25 Nov 2026</time></p>
+</div>
+</li>
+</ul>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p class="disclosure">This page is built from the video&#39;s script and published sources. The video uses AI illustrations; every fact listed here names its source.</p>
+<ul class="foot-links">
+<li><a href="https://www.youtube.com/@kushdotexe" rel="noopener">Kush_EXE on YouTube</a></li>
+<li><a href="/kush-exe/cheatsheets/">Cheat sheets</a></li>
+<li><a href="/kush-exe/feed.xml">RSS feed</a></li>
+<li><a href="/kush-exe/">All videos</a></li>
+</ul>
+</div>
+</footer>
+</body>
+</html>
