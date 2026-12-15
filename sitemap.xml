@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://kuzscotech.github.io/kush-exe/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://kuzscotech.github.io/kush-exe/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://kuzscotech.github.io/kush-exe/dev-tools/</loc><lastmod>2026-11-17</lastmod></url>
 <url><loc>https://kuzscotech.github.io/kush-exe/ai-detection/</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://kuzscotech.github.io/kush-exe/ai/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://kuzscotech.github.io/kush-exe/ai/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://kuzscotech.github.io/kush-exe/cheatsheets/</loc><lastmod>2026-11-17</lastmod></url>
+<url><loc>https://kuzscotech.github.io/kush-exe/openai-anthropic-cryptography/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://kuzscotech.github.io/kush-exe/claude-abc-conjecture/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://kuzscotech.github.io/kush-exe/pangram-ai-detector/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://kuzscotech.github.io/kush-exe/qwen4-35b-a3b/</loc><lastmod>2026-12-08</lastmod></url>
