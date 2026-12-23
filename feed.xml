@@ -5,8 +5,15 @@
 <link>https://kuzscotech.github.io/kush-exe/</link>
 <description>Developer tools and AI, explained in plain English.</description>
 <language>en</language>
-<lastBuildDate>Sun, 20 Dec 2026 15:00:04 GMT</lastBuildDate>
+<lastBuildDate>Tue, 22 Dec 2026 15:00:28 GMT</lastBuildDate>
 <atom:link href="https://kuzscotech.github.io/kush-exe/feed.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>git reflog explained: Get Back Commits After reset --hard</title>
+<link>https://kuzscotech.github.io/kush-exe/git-reflog-explained/</link>
+<guid isPermaLink="true">https://kuzscotech.github.io/kush-exe/git-reflog-explained/</guid>
+<pubDate>Tue, 22 Dec 2026 15:00:28 GMT</pubDate>
+<description>git reflog explained: if git reset --hard, a bad rebase or a deleted branch made commits vanish, the reflog usually still has them. You get the HEAD@{1} rescue…</description>
+</item>
 <item>
 <title>DeepSeek self-improvement: what the claim really measures</title>
 <link>https://kuzscotech.github.io/kush-exe/deepseek-self-improvement/</link>

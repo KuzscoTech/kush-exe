@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>git reflog explained: Get Back Commits After reset --hard | Kush_EXE</title>
+<meta name="description" content="git reflog explained: if git reset --hard, a bad rebase or a deleted branch made commits vanish, the reflog usually still has them. You get the HEAD@{1} rescue…">
+<meta name="color-scheme" content="dark light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://kuzscotech.github.io/kush-exe/git-reflog-explained/">
+<link rel="stylesheet" href="/kush-exe/assets/site.css">
+<link rel="icon" href="/kush-exe/assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Kush_EXE" href="https://kuzscotech.github.io/kush-exe/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kush_EXE">
+<meta property="og:title" content="git reflog explained: Get Back Commits After reset --hard">
+<meta property="og:description" content="git reflog explained: if git reset --hard, a bad rebase or a deleted branch made commits vanish, the reflog usually still has them. You get the HEAD@{1} rescue…">
+<meta property="og:url" content="https://kuzscotech.github.io/kush-exe/git-reflog-explained/">
+<meta property="og:image" content="https://i.ytimg.com/vi/5A9bCU64j20/maxresdefault.jpg">
+<meta property="article:published_time" content="2026-12-22T15:00:28.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="git reflog explained: Get Back Commits After reset --hard">
+<meta name="twitter:description" content="git reflog explained: if git reset --hard, a bad rebase or a deleted branch made commits vanish, the reflog usually still has them. You get the HEAD@{1} rescue…">
+<meta name="twitter:image" content="https://i.ytimg.com/vi/5A9bCU64j20/maxresdefault.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"git reflog explained: Get Back Commits After reset --hard","description":"git reflog explained: if git reset --hard, a bad rebase or a deleted branch made commits vanish, the reflog usually still has them. You get the HEAD@{1} rescue…","thumbnailUrl":["https://i.ytimg.com/vi/5A9bCU64j20/maxresdefault.jpg"],"uploadDate":"2026-12-22T15:00:28.000Z","duration":"PT2M42S","embedUrl":"https://www.youtube-nocookie.com/embed/5A9bCU64j20","contentUrl":"https://www.youtube.com/watch?v=5A9bCU64j20","url":"https://kuzscotech.github.io/kush-exe/git-reflog-explained/","hasPart":[{"@type":"Clip","name":"The commits vanish","startOffset":0,"endOffset":15,"url":"https://www.youtube.com/watch?v=5A9bCU64j20\u0026t=0s"},{"@type":"Clip","name":"What the reflog is","startOffset":15,"endOffset":32,"url":"https://www.youtube.com/watch?v=5A9bCU64j20\u0026t=15s"},{"@type":"Clip","name":"Rescue them with HEAD@{1}","startOffset":32,"endOffset":46,"url":"https://www.youtube.com/watch?v=5A9bCU64j20\u0026t=32s"},{"@type":"Clip","name":"Bad rebase or deleted branch","startOffset":46,"endOffset":62,"url":"https://www.youtube.com/watch?v=5A9bCU64j20\u0026t=46s"},{"@type":"Clip","name":"Limit 1: the reflog is local","startOffset":62,"endOffset":83,"url":"https://www.youtube.com/watch?v=5A9bCU64j20\u0026t=62s"},{"@type":"Clip","name":"Limit 2: how long entries last","startOffset":83,"endOffset":103,"url":"https://www.youtube.com/watch?v=5A9bCU64j20\u0026t=83s"},{"@type":"Clip","name":"Limit 3: commits only","startOffset":103,"endOffset":121,"url":"https://www.youtube.com/watch?v=5A9bCU64j20\u0026t=103s"},{"@type":"Clip","name":"Coding agents and reset --hard","startOffset":121,"endOffset":147,"url":"https://www.youtube.com/watch?v=5A9bCU64j20\u0026t=121s"},{"@type":"Clip","name":"Commit first, then run","startOffset":147,"endOffset":162,"url":"https://www.youtube.com/watch?v=5A9bCU64j20\u0026t=147s"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kush_EXE","item":"https://kuzscotech.github.io/kush-exe/"},{"@type":"ListItem","position":2,"name":"Developer tools explained","item":"https://kuzscotech.github.io/kush-exe/dev-tools/"},{"@type":"ListItem","position":3,"name":"git reflog explained: Get Back Commits After reset --hard","item":"https://kuzscotech.github.io/kush-exe/git-reflog-explained/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="wordmark" href="/kush-exe/"><span class="prompt" aria-hidden="true">&gt;_</span> Kush_EXE</a>
+<nav class="site-nav" aria-label="Sections">
+<ul>
+<li><a href="/kush-exe/dev-tools/">Developer tools explained</a></li>
+<li><a href="/kush-exe/ai-detection/">AI detection explained</a></li>
+<li><a href="/kush-exe/ai/">AI news explained</a></li>
+<li><a href="https://www.youtube.com/@kushdotexe" rel="noopener">YouTube</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb">
+<ol>
+<li><a href="/kush-exe/">Home</a></li>
+<li><a href="/kush-exe/dev-tools/">Developer tools explained</a></li>
+</ol>
+</nav>
+<h1>git reflog explained: Get Back Commits After reset --hard</h1>
+<p class="meta"><time datetime="2026-12-22">22 Dec 2026</time> · Runs 2:42</p>
+<div class="prose lede">
+<p>git reflog explained: if git reset --hard, a bad rebase or a deleted branch made commits vanish, the reflog usually still has them. You get the HEAD@{1} rescue walkthrough, then three limits: it is local only, entries expire (30 days by default for commits you reset away), and it never saves uncommitted work.</p>
+</div>
+<div class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/5A9bCU64j20" title="Video: git reflog explained: Get Back Commits After reset --hard" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+<p class="cta"><a class="button" href="https://www.youtube.com/watch?v=5A9bCU64j20" rel="noopener">Watch on YouTube</a> <a class="button button-quiet" href="https://www.youtube.com/@kushdotexe?sub_confirmation=1" rel="noopener">Subscribe</a></p>
+<section id="cheat-sheet" class="sheet">
+<h2>Cheat sheet</h2>
+<div class="prose">
+<h3>Get lost commits back after a hard reset</h3>
+<pre tabindex="0"><code>git reset --hard HEAD~2
+git reflog
+git branch rescue HEAD@{1}
+git log --oneline rescue</code></pre>
+<ul>
+<li><code>git reflog</code> lists the reset as <code>HEAD@{0}</code> and the old tip as <code>HEAD@{1}</code>.</li>
+<li><code>HEAD@{n}</code> means where HEAD was n moves ago.</li>
+<li>A new branch at the lost commit makes the lost commits reachable again.</li>
+</ul>
+<h3>After a bad rebase</h3>
+<ul>
+<li>Use the branch&#39;s own reflog, not HEAD&#39;s: <code>feature@{1}</code> is the tip before the rebase.</li>
+</ul>
+<h3>How long entries last (defaults)</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0">
+<table>
+<thead>
+<tr><th>Setting</th><th>Default</th><th>Applies to</th></tr>
+</thead>
+<tbody>
+<tr><td><code>gc.reflogExpire</code></td><td>90 days</td><td>entries reachable from the current tip</td></tr>
+<tr><td><code>gc.reflogExpireUnreachable</code></td><td>30 days</td><td>entries not reachable from the current tip, such as commits reset away or replaced by a rebase</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>Expiry runs inside git gc, which common commands can start on their own, so rescue early.</li>
+<li>Both settings accept <code>now</code> and <code>never</code>.</li>
+</ul>
+<h3>What the reflog cannot do</h3>
+<ul>
+<li>It is strictly local: other copies do not share it, and a fresh clone&#39;s reflog holds one entry, the clone.</li>
+<li>Bare repositories, the kind used as remotes, keep no reflog by default.</li>
+<li>It only knows commits. <code>git reset --hard</code> overwrites files and clears the staging area, so uncommitted edits have nothing to point back to.</li>
+</ul>
+<h3>Staged but never committed</h3>
+<pre tabindex="0"><code>git fsck --lost-found</code></pre>
+<ul>
+<li>Writes dangling blobs into <code>.git/lost-found/other/</code>, under their hashes without filenames.</li>
+<li>Often works for staged content. Unstaged edits cannot be recovered this way.</li>
+</ul>
+<h3>Last resort when the reflog is gone</h3>
+<pre tabindex="0"><code>git fsck --full</code></pre>
+<ul>
+<li>Lists dangling commits. Put a new branch on one to recover it, as long as gc has not pruned it.</li>
+</ul>
+<h3>Before an agent runs reset or anything that overwrites files</h3>
+<pre tabindex="0"><code>git commit -am &quot;wip&quot;</code></pre>
+<ul>
+<li>A messy work-in-progress commit still counts.</li>
+<li>Never let an agent run <code>git reflog expire --expire-unreachable=now --all</code> followed by <code>git gc --prune=now</code> unreviewed: in our test that destroyed the reset-away commit for good.</li>
+</ul>
+</div>
+<p class="note"><a href="/kush-exe/cheatsheets/git-reflog-explained.md">This cheat sheet as plain Markdown</a></p>
+</section>
+<section id="chapters">
+<h2>In this video</h2>
+<ol class="toc">
+<li><a href="#chapter-1">The commits vanish</a></li>
+<li><a href="#chapter-2">What the reflog is</a></li>
+<li><a href="#chapter-3">Rescue them with HEAD@{1}</a></li>
+<li><a href="#chapter-4">Bad rebase or deleted branch</a></li>
+<li><a href="#chapter-5">Limit 1: the reflog is local</a></li>
+<li><a href="#chapter-6">Limit 2: how long entries last</a></li>
+<li><a href="#chapter-7">Limit 3: commits only</a></li>
+<li><a href="#chapter-8">Coding agents and reset --hard</a></li>
+<li><a href="#chapter-9">Commit first, then run</a></li>
+</ol>
+<section class="chapter" id="chapter-1">
+<h3>The commits vanish <a class="stamp" href="https://www.youtube.com/watch?v=5A9bCU64j20&amp;t=0s" rel="noopener" aria-label="Watch from 0:00 on YouTube">0:00</a></h3>
+<div class="prose">
+<p>You just ran git reset --hard, and two commits vanished. Say you&#39;ve made three commits on a feature, then hard-reset two commits back. You run git log. One commit. The other two are gone, and your stomach drops.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-2">
+<h3>What the reflog is <a class="stamp" href="https://www.youtube.com/watch?v=5A9bCU64j20&amp;t=15s" rel="noopener" aria-label="Watch from 0:15 on YouTube">0:15</a></h3>
+<div class="prose">
+<p>Relax. They&#39;re usually still in your repository. Git keeps a diary you never asked for: the reflog. Git&#39;s docs say it records when branch tips and other refs were updated, in your local repository. As the Pro Git book puts it, Git silently records what your HEAD is every time you change it.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-3">
+<h3>Rescue them with HEAD@{1} <a class="stamp" href="https://www.youtube.com/watch?v=5A9bCU64j20&amp;t=32s" rel="noopener" aria-label="Watch from 0:32 on YouTube">0:32</a></h3>
+<div class="prose">
+<p>Type git reflog. The top line is your reset. Below it, HEAD at one: where HEAD was one move ago. One command brings it back: git branch rescue HEAD at one. Its log shows all three commits.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-4">
+<h3>Bad rebase or deleted branch <a class="stamp" href="https://www.youtube.com/watch?v=5A9bCU64j20&amp;t=46s" rel="noopener" aria-label="Watch from 0:46 on YouTube">0:46</a></h3>
+<div class="prose">
+<p>Bad rebase? Skip HEAD at one. The branch&#39;s own reflog has it: feature at one is the pre-rebase tip. Deleted a branch? Its own reflog goes with it, but HEAD&#39;s reflog still remembers the commits you had checked out.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-5">
+<h3>Limit 1: the reflog is local <a class="stamp" href="https://www.youtube.com/watch?v=5A9bCU64j20&amp;t=62s" rel="noopener" aria-label="Watch from 1:02 on YouTube">1:02</a></h3>
+<div class="prose">
+<p>Now three limits the tutorials we checked skip or gloss over. First, the reflog is strictly local. A fresh clone&#39;s reflog holds one line: the clone. A plain bare repository, the kind remotes use, keeps no reflog by default. A force push can make a remote lose commits. GitHub&#39;s Activity view at least lists force pushes.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-6">
+<h3>Limit 2: how long entries last <a class="stamp" href="https://www.youtube.com/watch?v=5A9bCU64j20&amp;t=83s" rel="noopener" aria-label="Watch from 1:23 on YouTube">1:23</a></h3>
+<div class="prose">
+<p>Second, it doesn&#39;t last forever. The docs give 90 days, the default for entries still reachable from your branch. But commits you reset away, or the originals a rebase replaced, aren&#39;t reachable anymore. Their entries get just 30 days by default. Git clears expired entries during garbage collection, which everyday commands can start on their own. So rescue early.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-7">
+<h3>Limit 3: commits only <a class="stamp" href="https://www.youtube.com/watch?v=5A9bCU64j20&amp;t=103s" rel="noopener" aria-label="Watch from 1:43 on YouTube">1:43</a></h3>
+<div class="prose">
+<p>Third, the reflog only knows commits. Reset --hard overwrites your files and clears the staging area, so uncommitted edits have nothing to point back to. Staged content can often be fished out with git fsck --lost-found, minus the filenames. Unstaged edits can&#39;t.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-8">
+<h3>Coding agents and reset --hard <a class="stamp" href="https://www.youtube.com/watch?v=5A9bCU64j20&amp;t=121s" rel="noopener" aria-label="Watch from 2:01 on YouTube">2:01</a></h3>
+<div class="prose">
+<p>This can bite people using coding agents. In one user report on Claude Code&#39;s issue tracker, an agent ran git reset --hard origin/main over uncommitted work. As the reporter wrote, the work was not recoverable from git. They&#39;d checked the reflog, dangling blobs and dangling commits. But check before you blame. In another report, the reflog showed a hard reset every 10 minutes, and the culprit was the user&#39;s own tool.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-9">
+<h3>Commit first, then run <a class="stamp" href="https://www.youtube.com/watch?v=5A9bCU64j20&amp;t=147s" rel="noopener" aria-label="Watch from 2:27 on YouTube">2:27</a></h3>
+<div class="prose">
+<p>Either way, before an agent runs reset or anything that overwrites your files, commit first. A messy work-in-progress commit still counts. Git reflog rescues lost commits for about 30 days by default, but never uncommitted work.</p>
+</div>
+</section>
+</section>
+<section id="facts">
+<h2>What the sources say</h2>
+<ul class="facts">
+<li>Git&#39;s reflog records when the tips of branches and other references were updated in the local repository. <span class="cite"><a href="https://git-scm.com/docs/git-reflog" rel="noopener">Git project</a></span></li>
+<li>A reference such as HEAD@{2} means where HEAD used to be two moves ago in the local repository. <span class="cite"><a href="https://git-scm.com/docs/git-reflog" rel="noopener">Git project</a>, <a href="https://git-scm.com/book/en/v2/Git-Tools-Revision-Selection" rel="noopener">Pro Git (Scott Chacon and Ben Straub)</a></span></li>
+<li>By default, reflog entries expire after 90 days, while entries that are not reachable from the current tip of the branch expire after 30 days. <span class="cite"><a href="https://git-scm.com/docs/git-reflog" rel="noopener">git-reflog - Manage reflog information</a>, <a href="https://git-scm.com/docs/git-gc" rel="noopener">git-gc - Cleanup unnecessary files and optimize the local repository</a></span></li>
+<li>The 30-day entries are generally the commits from before an amend or a rebase, which is why Git expires them more aggressively than the 90-day default. <span class="cite"><a href="https://git-scm.com/docs/git-gc" rel="noopener">Git project</a></span></li>
+<li>Garbage collection keeps objects that reflogs reference, and everyday commands that create objects can start it automatically once a repository has grown substantially. <span class="cite"><a href="https://git-scm.com/docs/git-gc" rel="noopener">Git project</a></span></li>
+<li>After a hard reset, the reflog lists the reset as the newest entry, and creating a new branch at the lost commit, such as HEAD@{1}, makes the lost commits reachable again. <span class="cite"><a href="https://git-scm.com/book/en/v2/Git-Internals-Maintenance-and-Data-Recovery" rel="noopener">Pro Git (Scott Chacon and Ben Straub)</a>, <a href="https://git-scm.com/docs/git-reflog" rel="noopener">Git project</a></span></li>
+<li>A hard reset overwrites files with the target commit&#39;s version and updates the index so nothing is staged, so uncommitted edits to tracked files are in no commit for the reflog to find. <span class="cite"><a href="https://git-scm.com/docs/git-reset" rel="noopener">Git project</a></span></li>
+<li>Content that was staged but never committed can often be recovered with git fsck --lost-found, which writes dangling blobs into a lost-found folder without their original filenames. <span class="cite"><a href="https://git-scm.com/docs/git-fsck" rel="noopener">Git project</a>, <a href="https://git-scm.com/book/en/v2/Git-Internals-Maintenance-and-Data-Recovery" rel="noopener">Pro Git (Scott Chacon and Ben Straub)</a></span></li>
+<li>The reflog is strictly local, so other copies of the repository do not share it, and a fresh clone&#39;s reflog holds just one entry, the clone itself. <span class="cite"><a href="https://git-scm.com/book/en/v2/Git-Tools-Revision-Selection" rel="noopener">Pro Git (Scott Chacon and Ben Straub)</a></span></li>
+<li>The reflog is switched on by default in repositories with a working directory and off by default in bare repositories, the kind typically used as remotes. <span class="cite"><a href="https://git-scm.com/docs/git-config" rel="noopener">Git project</a></span></li>
+</ul>
+</section>
+<section id="sources">
+<h2>Sources</h2>
+<ol class="sources">
+<li><a href="https://git-scm.com/docs/git-reflog" rel="noopener">git-reflog - Manage reflog information</a> <span class="cite">Git project</span></li>
+<li><a href="https://git-scm.com/docs/git-gc" rel="noopener">git-gc - Cleanup unnecessary files and optimize the local repository</a> <span class="cite">Git project</span></li>
+<li><a href="https://git-scm.com/docs/git-reset" rel="noopener">git-reset - Set HEAD or the current branch to a specified state</a> <span class="cite">Git project</span></li>
+<li><a href="https://git-scm.com/docs/git-fsck" rel="noopener">git-fsck - Verifies the connectivity and validity of the objects in the database</a> <span class="cite">Git project</span></li>
+<li><a href="https://git-scm.com/docs/git-config" rel="noopener">git-config - core.logAllRefUpdates</a> <span class="cite">Git project</span></li>
+<li><a href="https://git-scm.com/docs/git-branch" rel="noopener">git-scm.com</a></li>
+<li><a href="https://git-scm.com/docs/git-rebase" rel="noopener">git-scm.com</a></li>
+<li><a href="https://git-scm.com/docs/git-push" rel="noopener">git-scm.com</a></li>
+<li><a href="https://git-scm.com/book/en/v2/Git-Internals-Maintenance-and-Data-Recovery" rel="noopener">Pro Git, Git Internals - Maintenance and Data Recovery</a> <span class="cite">Pro Git (Scott Chacon and Ben Straub)</span></li>
+<li><a href="https://git-scm.com/book/en/v2/Git-Tools-Revision-Selection" rel="noopener">Pro Git, Git Tools - Revision Selection</a> <span class="cite">Pro Git (Scott Chacon and Ben Straub)</span></li>
+<li><a href="https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/using-the-activity-view-to-see-changes-to-a-repository" rel="noopener">docs.github.com</a></li>
+<li><a href="https://github.com/anthropics/claude-code/issues/33850" rel="noopener">github.com</a></li>
+<li><a href="https://github.com/anthropics/claude-code/issues/40710" rel="noopener">github.com</a></li>
+</ol>
+</section>
+<section id="more">
+<h2>More in Developer tools explained</h2>
+<ul class="cards">
+<li class="card">
+<div class="thumb">
+<img src="https://i.ytimg.com/vi/T4D5Hy0F2SU/maxresdefault.jpg" alt="" width="480" height="270" loading="lazy">
+<span class="duration">2:51</span>
+</div>
+<div class="card-body">
+<h3 class="card-title"><a href="/kush-exe/devcontainers-explained/">Devcontainers Explained: One File for Your Team, and the AI Catch</a></h3>
+<p class="card-desc">Devcontainers explained: one devcontainer.json file sets up the same dev environment for your whole team, and here is the catch when you let an AI agent run…</p>
+<p class="meta"><time datetime="2026-11-17">17 Nov 2026</time></p>
+</div>
+</li>
+<li class="card">
+<div class="thumb">
+<img src="https://i.ytimg.com/vi/VscF36YrMNs/maxresdefault.jpg" alt="" width="480" height="270" loading="lazy">
+<span class="duration">2:42</span>
+</div>
+<div class="card-body">
+<h3 class="card-title"><a href="/kush-exe/git-bisect-explained/">Git Bisect Explained: Find the Bad Commit in About 10 Checks</a></h3>
+<p class="card-desc">Git bisect explained: mark one bad commit and an older good one, and Git&#39;s binary search finds which of the last thousand commits broke your code in about ten…</p>
+<p class="meta"><time datetime="2026-11-15">15 Nov 2026</time></p>
+</div>
+</li>
+<li class="card">
+<div class="thumb">
+<img src="https://i.ytimg.com/vi/m07OkAHbfaM/maxresdefault.jpg" alt="" width="480" height="270" loading="lazy">
+<span class="duration">2:51</span>
+</div>
+<div class="card-body">
+<h3 class="card-title"><a href="/kush-exe/git-worktree-explained/">Git Worktree Explained: Run Coding Agents in Parallel (and the Catch)</a></h3>
+<p class="card-desc">git worktree explained: one repository, several folders, each with its own branch checked out at once. We follow the example in git&#39;s own manual (an urgent fix…</p>
+<p class="meta"><time datetime="2026-11-03">3 Nov 2026</time></p>
+</div>
+</li>
+</ul>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p class="disclosure">This page is built from the video&#39;s script and published sources. The video uses AI illustrations; every fact listed here names its source.</p>
+<ul class="foot-links">
+<li><a href="https://www.youtube.com/@kushdotexe" rel="noopener">Kush_EXE on YouTube</a></li>
+<li><a href="/kush-exe/cheatsheets/">Cheat sheets</a></li>
+<li><a href="/kush-exe/feed.xml">RSS feed</a></li>
+<li><a href="/kush-exe/">All videos</a></li>
+</ul>
+</div>
+</footer>
+</body>
+</html>
