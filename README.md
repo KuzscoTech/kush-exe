@@ -9,6 +9,7 @@ Developer tools and AI, explained in plain English.
 
 ### Developer tools explained
 
+- [Semantic Versioning Explained: Why a Safe Update Still Breaks](https://kuzscotech.github.io/kush-exe/semantic-versioning-explained/) — Semantic versioning explained: what MAJOR, MINOR and PATCH really promise, and why a "safe" update can still break your app.
 - [git reflog explained: Get Back Commits After reset --hard](https://kuzscotech.github.io/kush-exe/git-reflog-explained/) — git reflog explained: if git reset --hard, a bad rebase or a deleted branch made commits vanish, the reflog usually still has them. You get the HEAD@{1} rescue…
 - [Devcontainers Explained: One File for Your Team, and the AI Catch](https://kuzscotech.github.io/kush-exe/devcontainers-explained/) — Devcontainers explained: one devcontainer.json file sets up the same dev environment for your whole team, and here is the catch when you let an AI agent run…
 - [Git Bisect Explained: Find the Bad Commit in About 10 Checks](https://kuzscotech.github.io/kush-exe/git-bisect-explained/) — Git bisect explained: mark one bad commit and an older good one, and Git's binary search finds which of the last thousand commits broke your code in about ten…
@@ -40,6 +41,7 @@ Developer tools and AI, explained in plain English.
 
 ## Cheat sheets
 
+- [Semantic Versioning Explained: Why a Safe Update Still Breaks](cheatsheets/semantic-versioning-explained.md)
 - [git reflog explained: Get Back Commits After reset --hard](cheatsheets/git-reflog-explained.md)
 - [Devcontainers Explained: One File for Your Team, and the AI Catch](cheatsheets/devcontainers-explained.md)
 - [Git Bisect Explained: Find the Bad Commit in About 10 Checks](cheatsheets/git-bisect-explained.md)

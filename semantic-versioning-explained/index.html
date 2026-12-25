@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semantic Versioning Explained: Why a Safe Update Still Breaks | Kush_EXE</title>
+<meta name="description" content="Semantic versioning explained: what MAJOR, MINOR and PATCH really promise, and why a &quot;safe&quot; update can still break your app.">
+<meta name="color-scheme" content="dark light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://kuzscotech.github.io/kush-exe/semantic-versioning-explained/">
+<link rel="stylesheet" href="/kush-exe/assets/site.css">
+<link rel="icon" href="/kush-exe/assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Kush_EXE" href="https://kuzscotech.github.io/kush-exe/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kush_EXE">
+<meta property="og:title" content="Semantic Versioning Explained: Why a Safe Update Still Breaks">
+<meta property="og:description" content="Semantic versioning explained: what MAJOR, MINOR and PATCH really promise, and why a &quot;safe&quot; update can still break your app.">
+<meta property="og:url" content="https://kuzscotech.github.io/kush-exe/semantic-versioning-explained/">
+<meta property="og:image" content="https://i.ytimg.com/vi/t6wx43lHBuA/maxresdefault.jpg">
+<meta property="article:published_time" content="2026-12-24T18:00:20.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Semantic Versioning Explained: Why a Safe Update Still Breaks">
+<meta name="twitter:description" content="Semantic versioning explained: what MAJOR, MINOR and PATCH really promise, and why a &quot;safe&quot; update can still break your app.">
+<meta name="twitter:image" content="https://i.ytimg.com/vi/t6wx43lHBuA/maxresdefault.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Semantic Versioning Explained: Why a Safe Update Still Breaks","description":"Semantic versioning explained: what MAJOR, MINOR and PATCH really promise, and why a \"safe\" update can still break your app.","thumbnailUrl":["https://i.ytimg.com/vi/t6wx43lHBuA/maxresdefault.jpg"],"uploadDate":"2026-12-24T18:00:20.000Z","duration":"PT2M51S","embedUrl":"https://www.youtube-nocookie.com/embed/t6wx43lHBuA","contentUrl":"https://www.youtube.com/watch?v=t6wx43lHBuA","url":"https://kuzscotech.github.io/kush-exe/semantic-versioning-explained/","hasPart":[{"@type":"Clip","name":"Your install just broke","startOffset":0,"endOffset":19,"url":"https://www.youtube.com/watch?v=t6wx43lHBuA\u0026t=0s"},{"@type":"Clip","name":"What MAJOR, MINOR and PATCH promise","startOffset":19,"endOffset":43,"url":"https://www.youtube.com/watch?v=t6wx43lHBuA\u0026t=19s"},{"@type":"Clip","name":"What the caret (^) lets npm install","startOffset":43,"endOffset":61,"url":"https://www.youtube.com/watch?v=t6wx43lHBuA\u0026t=43s"},{"@type":"Clip","name":"How is-promise 2.2.0 slipped in","startOffset":61,"endOffset":84,"url":"https://www.youtube.com/watch?v=t6wx43lHBuA\u0026t=61s"},{"@type":"Clip","name":"Why a version number is not a guarantee","startOffset":84,"endOffset":113,"url":"https://www.youtube.com/watch?v=t6wx43lHBuA\u0026t=84s"},{"@type":"Clip","name":"When SemVer holds, and Hyrum's Law","startOffset":113,"endOffset":128,"url":"https://www.youtube.com/watch?v=t6wx43lHBuA\u0026t=113s"},{"@type":"Clip","name":"Lockfile, changelog and tests","startOffset":128,"endOffset":146,"url":"https://www.youtube.com/watch?v=t6wx43lHBuA\u0026t=128s"},{"@type":"Clip","name":"Coding agents and the verdict","startOffset":146,"endOffset":171,"url":"https://www.youtube.com/watch?v=t6wx43lHBuA\u0026t=146s"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kush_EXE","item":"https://kuzscotech.github.io/kush-exe/"},{"@type":"ListItem","position":2,"name":"Developer tools explained","item":"https://kuzscotech.github.io/kush-exe/dev-tools/"},{"@type":"ListItem","position":3,"name":"Semantic Versioning Explained: Why a Safe Update Still Breaks","item":"https://kuzscotech.github.io/kush-exe/semantic-versioning-explained/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="wordmark" href="/kush-exe/"><span class="prompt" aria-hidden="true">&gt;_</span> Kush_EXE</a>
+<nav class="site-nav" aria-label="Sections">
+<ul>
+<li><a href="/kush-exe/dev-tools/">Developer tools explained</a></li>
+<li><a href="/kush-exe/ai-detection/">AI detection explained</a></li>
+<li><a href="/kush-exe/ai/">AI news explained</a></li>
+<li><a href="https://www.youtube.com/@kushdotexe" rel="noopener">YouTube</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main" class="wrap">
+<article class="article">
+<nav class="crumbs" aria-label="Breadcrumb">
+<ol>
+<li><a href="/kush-exe/">Home</a></li>
+<li><a href="/kush-exe/dev-tools/">Developer tools explained</a></li>
+</ol>
+</nav>
+<h1>Semantic Versioning Explained: Why a Safe Update Still Breaks</h1>
+<p class="meta"><time datetime="2026-12-24">24 Dec 2026</time> · Runs 2:51</p>
+<div class="prose lede">
+<p>Semantic versioning explained: what MAJOR, MINOR and PATCH really promise, and why a &quot;safe&quot; update can still break your app.</p>
+<p>We follow one real case, the is-promise 2.2.0 release of April 25, 2020, through the caret ranges in package.json (what ^1.2.3 and ^0.2.3 let npm install), then look at how often updates broke projects in an npm study and how often the rules held in a Java study. You also get three habits: commit the lockfile, read the changelog and run the tests, and hold your coding agent to the same rule. Treat a version number as a heads-up, not a guarantee.</p>
+</div>
+<div class="video">
+<iframe src="https://www.youtube-nocookie.com/embed/t6wx43lHBuA" title="Video: Semantic Versioning Explained: Why a Safe Update Still Breaks" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+<p class="cta"><a class="button" href="https://www.youtube.com/watch?v=t6wx43lHBuA" rel="noopener">Watch on YouTube</a> <a class="button button-quiet" href="https://www.youtube.com/@kushdotexe?sub_confirmation=1" rel="noopener">Subscribe</a></p>
+<section id="cheat-sheet" class="sheet">
+<h2>Cheat sheet</h2>
+<div class="prose">
+<h3>What the three numbers promise</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0">
+<table>
+<thead>
+<tr><th>Slot</th><th>Bump it when</th><th>Promise</th></tr>
+</thead>
+<tbody>
+<tr><td>MAJOR</td><td>You make incompatible API changes</td><td>Your code may break</td></tr>
+<tr><td>MINOR</td><td>You add functionality in a backward compatible manner</td><td>Old code keeps working</td></tr>
+<tr><td>PATCH</td><td>You make backward compatible bug fixes</td><td>Old code keeps working</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>The promise covers only a public API the maintainer has declared.</li>
+<li>Major version zero (0.y.z) is for initial development: anything may change at any time.</li>
+</ul>
+<h3>What the caret allows in npm</h3>
+<div class="table-scroll" role="region" aria-label="Table" tabindex="0">
+<table>
+<thead>
+<tr><th>Range</th><th>Accepts</th><th>Stops before</th></tr>
+</thead>
+<tbody>
+<tr><td>^1.2.3</td><td>1.2.3 and anything later</td><td>2.0.0</td></tr>
+<tr><td>^0.2.3</td><td>0.2.3 and anything later</td><td>0.3.0</td></tr>
+<tr><td>^0.0.3</td><td>0.0.3 only</td><td>0.0.4</td></tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>The caret allows changes that do not modify the left-most non-zero number.</li>
+<li>Caret and tilde ranges are package-manager rules, not part of the SemVer spec.</li>
+<li>npm adds the caret by default: installing a package at 1.2.3 saves it as ^1.2.3, which allows minor upgrades.</li>
+<li>Setting save-prefix to ~ allows only patch upgrades.</li>
+<li><code>--save-exact</code> saves the exact version.</li>
+</ul>
+<h3>Habits before you update</h3>
+<ul>
+<li>Commit your lockfile. package-lock.json records the exact dependency tree, so later installs are identical.</li>
+<li>A project lockfile would not protect someone running a tool fresh with npx, because lockfiles are not published with a package.</li>
+<li>Read the changelog, then run your tests, even for a patch. About one in five breaks in the npm study (21.9%) was not documented in an issue, pull request or changelog.</li>
+<li>Give your coding agent the same rule: no merge until tests pass, whatever the label says. Microsoft&#39;s advice is to require CI to pass on every dependency branch, so a patch gets the same checks as a major release.</li>
+<li>Treat a version number as a heads-up, not a guarantee.</li>
+</ul>
+<h3>The case in the video</h3>
+<ul>
+<li>April 25, 2020: is-promise 2.2.0, a minor release, was published at 15:03 UTC. The working fix, 2.2.2, came at 18:08 UTC, about 3 hours 5 minutes later.</li>
+<li>The function did not change. The package.json gained &quot;type&quot;: &quot;module&quot; and a malformed &quot;exports&quot; field.</li>
+<li>The caret reached it through a chain: create-react-app 3.4.1, inquirer 7.0.4, run-async, then is-promise ^2.1.0.</li>
+</ul>
+</div>
+<p class="note"><a href="/kush-exe/cheatsheets/semantic-versioning-explained.md">This cheat sheet as plain Markdown</a></p>
+</section>
+<section id="chapters">
+<h2>In this video</h2>
+<ol class="toc">
+<li><a href="#chapter-1">Your install just broke</a></li>
+<li><a href="#chapter-2">What MAJOR, MINOR and PATCH promise</a></li>
+<li><a href="#chapter-3">What the caret (^) lets npm install</a></li>
+<li><a href="#chapter-4">How is-promise 2.2.0 slipped in</a></li>
+<li><a href="#chapter-5">Why a version number is not a guarantee</a></li>
+<li><a href="#chapter-6">When SemVer holds, and Hyrum&#39;s Law</a></li>
+<li><a href="#chapter-7">Lockfile, changelog and tests</a></li>
+<li><a href="#chapter-8">Coding agents and the verdict</a></li>
+</ol>
+<section class="chapter" id="chapter-1">
+<h3>Your install just broke <a class="stamp" href="https://www.youtube.com/watch?v=t6wx43lHBuA&amp;t=0s" rel="noopener" aria-label="Watch from 0:00 on YouTube">0:00</a></h3>
+<div class="prose">
+<p>You changed nothing, and your install just broke. On April 25, 2020, a developer typed one command to start a new React app. It aborted. The culprit was a tiny package called is-promise, which had just gone from 2.1.0 to 2.2.0. That&#39;s supposed to be safe.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-2">
+<h3>What MAJOR, MINOR and PATCH promise <a class="stamp" href="https://www.youtube.com/watch?v=t6wx43lHBuA&amp;t=19s" rel="noopener" aria-label="Watch from 0:19 on YouTube">0:19</a></h3>
+<div class="prose">
+<p>The rule is semantic versioning, or SemVer: three numbers, each with its own promise. First, major. When it goes up, the public API changed in a way that can break your code. The middle is minor: new features, and your old code still works. The last is patch: just bug fixes, still compatible. One catch: if the first number is zero, the spec says anything may change at any time.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-3">
+<h3>What the caret (^) lets npm install <a class="stamp" href="https://www.youtube.com/watch?v=t6wx43lHBuA&amp;t=43s" rel="noopener" aria-label="Watch from 0:43 on YouTube">0:43</a></h3>
+<div class="prose">
+<p>Open your package.json. By default, npm saves versions with a caret: npm&#39;s rule, not SemVer&#39;s, and it lets updates in. Caret 1.2.3 takes any later version below 2.0.0. But caret 0.2.3 stops before 0.3.0.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-4">
+<h3>How is-promise 2.2.0 slipped in <a class="stamp" href="https://www.youtube.com/watch?v=t6wx43lHBuA&amp;t=61s" rel="noopener" aria-label="Watch from 1:01 on YouTube">1:01</a></h3>
+<div class="prose">
+<p>Create React App never listed is-promise itself. It sat three levels down, behind a caret that waved 2.2.0 in. And the function inside hadn&#39;t changed. What broke was the packaging: a few lines in its package.json. The maintainer had read the docs and, in his words, &quot;made this change thinking it was pretty safe.&quot; A working fix took about three hours.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-5">
+<h3>Why a version number is not a guarantee <a class="stamp" href="https://www.youtube.com/watch?v=t6wx43lHBuA&amp;t=84s" rel="noopener" aria-label="Watch from 1:24 on YouTube">1:24</a></h3>
+<div class="prose">
+<p>That&#39;s the weak spot: the number tells you what the maintainer intended, not what will happen in your app. So how often does an update break things anyway? Researchers tested 384 npm packages without lockfiles: about 12 percent had a dependency update break their tests at least once. Of the 64 breaks they found, 28 came from minor releases and 28 from patches. More than half came through packages the project never listed.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-6">
+<h3>When SemVer holds, and Hyrum&#39;s Law <a class="stamp" href="https://www.youtube.com/watch?v=t6wx43lHBuA&amp;t=113s" rel="noopener" aria-label="Watch from 1:53 on YouTube">1:53</a></h3>
+<div class="prose">
+<p>To be fair, the rules often hold: in a study of Java library upgrades, about 83 percent followed them. Still, the promise only covers the declared API. And with enough users, somebody depends on every visible behavior: that&#39;s Hyrum&#39;s Law.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-7">
+<h3>Lockfile, changelog and tests <a class="stamp" href="https://www.youtube.com/watch?v=t6wx43lHBuA&amp;t=128s" rel="noopener" aria-label="Watch from 2:08 on YouTube">2:08</a></h3>
+<div class="prose">
+<p>Habit one: commit your lockfile, and your project reinstalls the same versions. It won&#39;t protect a tool you run fresh, like that React command. Habit two: read the changelog, then run your tests, even for a patch. About one in five of those npm breaks appeared in no changelog, issue or pull request.</p>
+</div>
+</section>
+<section class="chapter" id="chapter-8">
+<h3>Coding agents and the verdict <a class="stamp" href="https://www.youtube.com/watch?v=t6wx43lHBuA&amp;t=146s" rel="noopener" aria-label="Watch from 2:26 on YouTube">2:26</a></h3>
+<div class="prose">
+<p>Habit three: same rule for your coding agent. In one Microsoft test, three of four models checked a broken update every time. The fourth checked all 10 labeled major, but only 2 of the 10 labeled patch. So can you trust that label? Treat a version number as a heads-up, not a guarantee, and test before you ship.</p>
+</div>
+</section>
+</section>
+<section id="facts">
+<h2>What the sources say</h2>
+<ul class="facts">
+<li>Semantic Versioning, or SemVer, defines three numbers: MAJOR for incompatible API changes, MINOR for backward compatible new functionality, and PATCH for backward compatible bug fixes, and its promise covers only a public API that the maintainer has declared. <span class="cite"><a href="https://semver.org/" rel="noopener">semver.org</a></span></li>
+<li>In npm, a caret range such as ^1.2.3 accepts anything from 1.2.3 up to but not including 2.0.0, while ^0.2.3 stops before 0.3.0 and ^0.0.3 stops before 0.0.4, so it accepts only 0.0.3. <span class="cite"><a href="https://github.com/npm/node-semver" rel="noopener">npm</a></span></li>
+<li>Caret and tilde ranges are package-manager rules rather than part of the SemVer specification, and npm adds the caret by default when it saves a package to its manifest. <span class="cite"><a href="https://semver.org/" rel="noopener">semver.org</a>, <a href="https://github.com/npm/node-semver" rel="noopener">npm</a>, <a href="https://docs.npmjs.com/cli/v11/using-npm/config" rel="noopener">npm Docs</a></span></li>
+<li>The is-promise package published version 2.2.0, a minor release, on April 25, 2020 at 15:03 UTC, and the working fix, version 2.2.2, followed at 18:08 UTC, about 3 hours 5 minutes later. <span class="cite"><a href="https://registry.npmjs.org/is-promise" rel="noopener">npm registry</a></span></li>
+<li>The function in is-promise 2.2.0 did not change; what broke installs was the package manifest, which gained a module type setting and a malformed exports field. <span class="cite"><a href="https://unpkg.com/is-promise@2.2.0/" rel="noopener">unpkg</a>, <a href="https://registry.npmjs.org/is-promise" rel="noopener">npm registry</a></span></li>
+<li>create-react-app 3.4.1 pinned inquirer to exactly 7.0.4, but inquirer allowed run-async, which allowed is-promise ^2.1.0, so the broken 2.2.0 came in three levels down, two below the pinned package. <span class="cite"><a href="https://registry.npmjs.org/create-react-app/3.4.1" rel="noopener">create-react-app 3.4.1 manifest</a>, <a href="https://registry.npmjs.org/run-async" rel="noopener">run-async 2.4.0 registry record</a></span></li>
+<li>In a random sample of 384 npm client packages, 45 (11.7%) had tests fail in at least one release because a dependency update broke them, and of 64 breaking cases, 28 arrived in minor releases and 28 in patch releases. <span class="cite"><a href="https://arxiv.org/abs/2301.04563" rel="noopener">ACM Transactions on Software Engineering and Methodology</a></span></li>
+<li>In the same npm study, 57.8% of the breaks came from an indirect dependency that the project never listed itself, and about one in five (21.9%) was not documented in an issue, pull request or changelog. <span class="cite"><a href="https://arxiv.org/abs/2301.04563" rel="noopener">ACM Transactions on Software Engineering and Methodology</a></span></li>
+<li>A study of 119,879 Java library upgrades on Maven Central found that 83.4% complied with semantic versioning, and that only 7.9% of clients were affected by breaking changes. <span class="cite"><a href="https://arxiv.org/abs/2110.07889" rel="noopener">arXiv</a></span></li>
+<li>Hyrum&#39;s Law holds that with enough users of an API, every observable behaviour of a system will be depended on by somebody, whatever the contract promises, and its author calls it an observation. <span class="cite"><a href="https://www.hyrumslaw.com/" rel="noopener">Hyrum Wright</a></span></li>
+</ul>
+</section>
+<section id="sources">
+<h2>Sources</h2>
+<ol class="sources">
+<li><a href="https://semver.org/" rel="noopener">Semantic Versioning 2.0.0</a> <span class="cite">semver.org</span></li>
+<li><a href="https://github.com/npm/node-semver" rel="noopener">node-semver README: Caret Ranges, Tilde Ranges</a> <span class="cite">npm</span></li>
+<li><a href="https://docs.npmjs.com/cli/v11/using-npm/config" rel="noopener">npm config: save-prefix</a> <span class="cite">npm Docs</span></li>
+<li><a href="https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json" rel="noopener">docs.npmjs.com</a></li>
+<li><a href="https://registry.npmjs.org/is-promise" rel="noopener">is-promise registry record (publish times and package data of every version)</a> <span class="cite">npm registry</span></li>
+<li><a href="https://github.com/facebook/create-react-app/issues/8896" rel="noopener">github.com</a></li>
+<li><a href="https://github.com/then/is-promise/issues/14" rel="noopener">github.com</a></li>
+<li><a href="https://github.com/then/is-promise/issues/20" rel="noopener">github.com</a></li>
+<li><a href="https://registry.npmjs.org/run-async" rel="noopener">run-async 2.4.0 registry record</a> <span class="cite">npm registry</span></li>
+<li><a href="https://registry.npmjs.org/create-react-app/3.4.1" rel="noopener">create-react-app 3.4.1 manifest</a> <span class="cite">npm registry</span></li>
+<li><a href="https://unpkg.com/is-promise@2.2.0/" rel="noopener">Published files of is-promise 2.2.0</a> <span class="cite">unpkg</span></li>
+<li><a href="https://snyk.io/blog/why-did-is-promise-happen-and-what-can-we-learn-from-it" rel="noopener">snyk.io</a></li>
+<li><a href="https://arxiv.org/abs/2301.04563" rel="noopener">I depended on you and you broke me: An empirical study of manifesting breaking changes in client packages</a> <span class="cite">ACM Transactions on Software Engineering and Methodology</span></li>
+<li><a href="https://arxiv.org/abs/2110.07889" rel="noopener">Breaking Bad? Semantic Versioning and Impact of Breaking Changes in Maven Central</a> <span class="cite">arXiv</span></li>
+<li><a href="https://www.hyrumslaw.com/" rel="noopener">Hyrum&#39;s Law</a> <span class="cite">Hyrum Wright</span></li>
+<li><a href="https://developer.microsoft.com/blog/do-ai-coding-agents-care-about-semver/" rel="noopener">developer.microsoft.com</a></li>
+<li><a href="https://hynek.me/articles/semver-will-not-save-you/" rel="noopener">hynek.me</a></li>
+</ol>
+</section>
+<p class="credit">Topic spotted in &quot;Semantic Versioning is Dead&quot; on Lobsters: <a href="https://lobste.rs/s/rzpbu5" rel="noopener">https://lobste.rs/s/rzpbu5</a></p>
+<section id="more">
+<h2>More in Developer tools explained</h2>
+<ul class="cards">
+<li class="card">
+<div class="thumb">
+<img src="https://i.ytimg.com/vi/5A9bCU64j20/maxresdefault.jpg" alt="" width="480" height="270" loading="lazy">
+<span class="duration">2:42</span>
+</div>
+<div class="card-body">
+<h3 class="card-title"><a href="/kush-exe/git-reflog-explained/">git reflog explained: Get Back Commits After reset --hard</a></h3>
+<p class="card-desc">git reflog explained: if git reset --hard, a bad rebase or a deleted branch made commits vanish, the reflog usually still has them. You get the HEAD@{1} rescue…</p>
+<p class="meta"><time datetime="2026-12-22">22 Dec 2026</time></p>
+</div>
+</li>
+<li class="card">
+<div class="thumb">
+<img src="https://i.ytimg.com/vi/T4D5Hy0F2SU/maxresdefault.jpg" alt="" width="480" height="270" loading="lazy">
+<span class="duration">2:51</span>
+</div>
+<div class="card-body">
+<h3 class="card-title"><a href="/kush-exe/devcontainers-explained/">Devcontainers Explained: One File for Your Team, and the AI Catch</a></h3>
+<p class="card-desc">Devcontainers explained: one devcontainer.json file sets up the same dev environment for your whole team, and here is the catch when you let an AI agent run…</p>
+<p class="meta"><time datetime="2026-11-17">17 Nov 2026</time></p>
+</div>
+</li>
+<li class="card">
+<div class="thumb">
+<img src="https://i.ytimg.com/vi/VscF36YrMNs/maxresdefault.jpg" alt="" width="480" height="270" loading="lazy">
+<span class="duration">2:42</span>
+</div>
+<div class="card-body">
+<h3 class="card-title"><a href="/kush-exe/git-bisect-explained/">Git Bisect Explained: Find the Bad Commit in About 10 Checks</a></h3>
+<p class="card-desc">Git bisect explained: mark one bad commit and an older good one, and Git&#39;s binary search finds which of the last thousand commits broke your code in about ten…</p>
+<p class="meta"><time datetime="2026-11-15">15 Nov 2026</time></p>
+</div>
+</li>
+<li class="card">
+<div class="thumb">
+<img src="https://i.ytimg.com/vi/m07OkAHbfaM/maxresdefault.jpg" alt="" width="480" height="270" loading="lazy">
+<span class="duration">2:51</span>
+</div>
+<div class="card-body">
+<h3 class="card-title"><a href="/kush-exe/git-worktree-explained/">Git Worktree Explained: Run Coding Agents in Parallel (and the Catch)</a></h3>
+<p class="card-desc">git worktree explained: one repository, several folders, each with its own branch checked out at once. We follow the example in git&#39;s own manual (an urgent fix…</p>
+<p class="meta"><time datetime="2026-11-03">3 Nov 2026</time></p>
+</div>
+</li>
+</ul>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p class="disclosure">This page is built from the video&#39;s script and published sources. The video uses AI illustrations; every fact listed here names its source.</p>
+<ul class="foot-links">
+<li><a href="https://www.youtube.com/@kushdotexe" rel="noopener">Kush_EXE on YouTube</a></li>
+<li><a href="/kush-exe/cheatsheets/">Cheat sheets</a></li>
+<li><a href="/kush-exe/feed.xml">RSS feed</a></li>
+<li><a href="/kush-exe/">All videos</a></li>
+</ul>
+</div>
+</footer>
+</body>
+</html>
